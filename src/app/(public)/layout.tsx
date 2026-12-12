@@ -52,7 +52,7 @@ export default async function PublicLayout({
     partners: ui("nav.partners", "Partenaires"),
     gallery: ui("nav.gallery", "Galerie"),
     contact: ui("nav.contact", "Contact"),
-    register: ui("nav.cta.register", "Je m'inscris"),
+    register: ui("nav.cta.register", "S'inscrire"),
   }
 
   const footerLabels = {

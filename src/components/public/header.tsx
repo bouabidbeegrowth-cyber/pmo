@@ -127,7 +127,7 @@ export function Header({ locale, onLocaleChange, registrationEnabled, logo }: He
               asChild
               className="hidden sm:flex bg-pmo-gold-gradient text-pmo-navy hover:opacity-90 font-semibold shadow-premium"
             >
-              <Link href="#passes">{locale === "fr" ? "Je m'inscris" : "Register"}</Link>
+              <Link href="#passes">{locale === "fr" ? "S'inscrire" : "Register"}</Link>
             </Button>
           )}
 
@@ -174,7 +174,7 @@ export function Header({ locale, onLocaleChange, registrationEnabled, logo }: He
                     className="mt-auto bg-pmo-gold-gradient text-pmo-navy hover:opacity-90 font-semibold"
                   >
                     <Link href="#passes" onClick={() => setMobileOpen(false)}>
-                      {locale === "fr" ? "Je m'inscris" : "Register"}
+                      {locale === "fr" ? "S'inscrire" : "Register"}
                     </Link>
                   </Button>
                 )}

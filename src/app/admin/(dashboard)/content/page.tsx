@@ -312,14 +312,14 @@ export default function ContentPage() {
                   <Input
                     value={sections.HERO?.ctaTextFr ?? ""}
                     onChange={(e) => updateSection("HERO", { ctaTextFr: e.target.value })}
-                    placeholder="Je m'inscris"
+                    placeholder="S'inscrire"
                   />
                 </Field>
                 <Field label="CTA (EN)">
                   <Input
                     value={sections.HERO?.ctaTextEn ?? ""}
                     onChange={(e) => updateSection("HERO", { ctaTextEn: e.target.value })}
-                    placeholder="Register now"
+                    placeholder="Register"
                   />
                 </Field>
                 <Field label="URL du CTA">

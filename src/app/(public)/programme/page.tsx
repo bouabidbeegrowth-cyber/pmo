@@ -56,7 +56,7 @@ export default async function ProgrammePage() {
     title: ui("programme.hero.title", "Programme"),
     subtitle: ui("programme.hero.subtitle", "2 jours intensifs d'échanges, d'apprentissage et de networking au cœur des meilleures pratiques PMO."),
     dayLabel: ui("programme.dayLabel", "Jour"),
-    registerCta: ui("common.cta.register", "Je m'inscris"),
+    registerCta: ui("common.cta.register", "S'inscrire"),
     statDays: ui("programme.stat.daysStatic", "2 jours"),
     statSessions: ui("programme.stat.sessionsStatic", "4 sessions de formations"),
     statSpeakers: ui("programme.stat.speakersStatic", "25 speakers"),

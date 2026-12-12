@@ -87,7 +87,7 @@ export default async function EvenementPage() {
     timeLabel: ui("event.timeLabel", "Horaires"),
     cityLabel: ui("event.cityLabel", "Ville"),
     ctaProgramme: ui("event.ctaProgramme", "Voir le programme"),
-    ctaRegister: ui("common.cta.register", "Je m'inscris"),
+    ctaRegister: ui("common.cta.register", "S'inscrire"),
     venueLink: ui("home.venueLink", "Voir le lieu"),
   }
 

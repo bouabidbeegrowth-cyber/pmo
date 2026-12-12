@@ -47,7 +47,7 @@ export default async function PassesPage() {
     priceHt: ui("passes.detail.priceHt", "HT"),
     vat: ui("passes.detail.vat", "TVA"),
     ttc: ui("passes.detail.ttc", "TTC"),
-    register: ui("common.cta.register", "Je m'inscris"),
+    register: ui("common.cta.register", "S'inscrire"),
     registrationSoon: ui("passes.detail.registrationSoon", "Inscriptions bientôt ouvertes"),
     minQty: ui("passes.detail.minQty", "Quantité minimum"),
     guarantee: ui("passes.detail.guarantee", "Paiement sécurisé"),

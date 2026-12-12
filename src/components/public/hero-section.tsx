@@ -13,8 +13,6 @@ interface HeroSectionProps {
   ctaLabel: string
   ctaHref: string
   showCta: boolean
-  ctaSecondaryLabel: string
-  ctaSecondaryHref: string
   showCountdown: boolean
   countdownLabel: string
   countdownTarget: string
@@ -36,8 +34,6 @@ export function HeroSection({
   ctaLabel,
   ctaHref,
   showCta,
-  ctaSecondaryLabel,
-  ctaSecondaryHref,
   showCountdown,
   countdownLabel,
   countdownTarget,
@@ -102,12 +98,6 @@ export function HeroSection({
                     <ArrowRight className="w-4 h-4" />
                   </Link>
                 )}
-                <Link
-                  href={ctaSecondaryHref}
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/5 backdrop-blur-sm text-white px-6 py-3 font-semibold hover:bg-white/10 transition-colors"
-                >
-                  {ctaSecondaryLabel}
-                </Link>
               </div>
             </motion.div>
           </div>

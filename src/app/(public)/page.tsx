@@ -66,8 +66,7 @@ export default async function HomePage() {
 
   const t = {
     heroBadge: ui("home.hero.badge", "Événement international"),
-    heroCta: ui("common.cta.register", "Je m'inscris"),
-    heroCtaSecondary: ui("home.hero.ctaSecondary", "Découvrir le programme"),
+    heroCta: ui("common.cta.register", "S'inscrire"),
     whyTitle: ui("common.why.titleFallback", "Pourquoi y participer ?"),
     aboutTitle: ui("common.about.titleFallback", "À propos de l'événement"),
     aboutCta: ui("home.aboutCta", "En savoir plus"),
@@ -216,8 +215,6 @@ export default async function HomePage() {
         ctaLabel={t.heroCta}
         ctaHref={heroCtaUrl.startsWith("#") ? "/passes" : heroCtaUrl}
         showCta={event.registrationEnabled}
-        ctaSecondaryLabel={t.heroCtaSecondary}
-        ctaSecondaryHref="/programme"
         showCountdown={showCountdown}
         countdownLabel={t.countdownLabel}
         countdownTarget={countdownTarget.toISOString()}
