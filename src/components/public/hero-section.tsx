@@ -46,7 +46,7 @@ export function HeroSection({
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex items-start lg:items-center pt-28 pb-16 lg:pt-0 lg:pb-0 overflow-hidden"
+      className="relative min-h-screen flex items-start lg:items-center pt-28 pb-16 lg:pb-28 overflow-hidden"
     >
       <div className="absolute inset-0">
         {/* eslint-disable-next-line @next/next/no-img-element */}
