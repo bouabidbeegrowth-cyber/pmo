@@ -122,6 +122,7 @@ export async function DELETE(_req: NextRequest, { params }: { params: Promise<{ 
         organizers: { select: { logo: true, founderPhoto: true } },
         partners: { select: { logo: true } },
         popups: { select: { photo: true } },
+        teamMembers: { select: { photo: true } },
         websiteSections: { select: { backgroundImage: true, secondaryImage: true } },
       },
     })
@@ -132,6 +133,7 @@ export async function DELETE(_req: NextRequest, { params }: { params: Promise<{ 
       ...existing.organizers.flatMap((o) => [o.logo, o.founderPhoto]),
       ...existing.partners.map((p) => p.logo),
       ...existing.popups.map((p) => p.photo),
+      ...existing.teamMembers.map((m) => m.photo),
       ...existing.websiteSections.flatMap((s) => [s.backgroundImage, s.secondaryImage]),
     ]
 

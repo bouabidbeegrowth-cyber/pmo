@@ -94,18 +94,18 @@ export function SpeakersGrid({ speakers, locale, labels, intro }: Props) {
           <div className="space-y-14">
             {groups.map((g) => (
               <div key={g.key}>
-                <div className="mb-6 text-center sm:text-left">
+                <div className="mb-6 text-center">
                   <h2 className="font-display text-2xl sm:text-3xl font-bold text-pmo-text-navy">{g.heading}</h2>
                   {g.note && <p className="mt-1 text-muted-foreground">{g.note}</p>}
                 </div>
-                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+                <div className="flex flex-wrap justify-center gap-4 sm:gap-6">
                 {g.items.map((sp) => {
                   const position = locale === "en" ? sp.positionEn ?? sp.positionFr : sp.positionFr
                   return (
                     <button
                       key={sp.id}
                       onClick={() => setSelected(sp)}
-                      className="group text-left rounded-2xl bg-white border border-border overflow-hidden hover:shadow-premium-lg hover:border-primary/30 transition-all hover:-translate-y-1"
+                      className="w-[calc((100%_-_1rem)/2)] sm:w-[calc((100%_-_3rem)/3)] lg:w-[calc((100%_-_4.5rem)/4)] group text-left rounded-2xl bg-white border border-border overflow-hidden hover:shadow-premium-lg hover:border-primary/30 transition-all hover:-translate-y-1"
                     >
                       <div className="relative aspect-[3/4] overflow-hidden rounded-t-2xl bg-muted">
                         {sp.photo ? (

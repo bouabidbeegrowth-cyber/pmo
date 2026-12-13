@@ -178,9 +178,9 @@ export function SpeakersHomePreview({ speakers, locale, labels }: Props) {
       </div>
 
       {/* Tablet / desktop: grid */}
-      <div className="hidden sm:grid sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+      <div className="hidden sm:flex flex-wrap justify-center gap-4 sm:gap-6">
         {preview.map((sp) => (
-          <SpeakerCard key={sp.id} sp={sp} locale={locale} labels={labels} onClick={() => setSelected(sp)} className="w-full" />
+          <SpeakerCard key={sp.id} sp={sp} locale={locale} labels={labels} onClick={() => setSelected(sp)} className="sm:w-[calc((100%_-_3rem)/3)] lg:w-[calc((100%_-_4.5rem)/4)]" />
         ))}
       </div>
 

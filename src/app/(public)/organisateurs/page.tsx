@@ -47,11 +47,14 @@ export default async function OrganisateursPage() {
     credentials: ui("organizers.credentials", "Certifications"),
     website: ui("organizers.website", "Site web"),
     emptyState: ui("organizers.emptyState", "Les organisateurs seront bientôt présentés."),
+    teamTitle: ui("organizers.team.title", "Équipe organisatrice 2027"),
+    teamIntro: ui("organizers.team.intro", "Les femmes et les hommes qui font vivre PMO Mastery 2027."),
     ctaText: ui("organizers.ctaText", "Découvrez aussi nos partenaires qui soutiennent l'événement."),
     ctaButton: ui("organizers.ctaButton", "Voir les partenaires"),
   }
 
   const organizers = event?.organizers ?? []
+  const team = event?.teamMembers ?? []
   const breadcrumbs = [{ href: "/", label: ui("common.breadcrumb.home", "Accueil") }, { label: t.title }]
 
   return (
@@ -165,6 +168,47 @@ export default async function OrganisateursPage() {
                   </div>
                 )
               })}
+            </div>
+          )}
+
+          {/* Organising team */}
+          {team.length > 0 && (
+            <div className="mt-16 pt-12 border-t border-border">
+              <div className="text-center mb-10 max-w-2xl mx-auto">
+                <h2 className="font-display text-2xl sm:text-3xl font-bold">{t.teamTitle}</h2>
+                {t.teamIntro && <p className="mt-2 text-muted-foreground">{t.teamIntro}</p>}
+              </div>
+              <div className="flex flex-wrap justify-center gap-x-4 gap-y-10 sm:gap-x-8">
+                {team.map((m) => {
+                  const role = pick(m.roleFr, m.roleEn, locale)
+                  return (
+                    <div key={m.id} className="flex flex-col items-center text-center w-[calc((100%_-_1rem)/2)] sm:w-[calc((100%_-_2rem)/2)] lg:w-[calc((100%_-_6rem)/4)]">
+                      <div className="w-28 h-28 sm:w-36 sm:h-36 rounded-full overflow-hidden bg-muted ring-4 ring-background shadow-premium">
+                        {m.photo ? (
+                          <img src={m.photo} alt={m.name} className="w-full h-full object-cover" />
+                        ) : (
+                          <div className="w-full h-full flex items-center justify-center bg-pmo-violet-gradient text-white font-display text-3xl font-bold">
+                            {m.name.charAt(0)}
+                          </div>
+                        )}
+                      </div>
+                      <h3 className="mt-4 font-display font-semibold text-base sm:text-lg leading-tight">{m.name}</h3>
+                      {role && <p className="mt-1 text-sm text-muted-foreground">{role}</p>}
+                      {m.linkedinUrl && (
+                        <a
+                          href={m.linkedinUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`LinkedIn — ${m.name}`}
+                          className="mt-3 w-8 h-8 rounded-lg border border-border bg-card flex items-center justify-center hover:border-primary/30 hover:bg-primary/5 transition-colors"
+                        >
+                          <Linkedin className="w-4 h-4 text-pmo-violet" />
+                        </a>
+                      )}
+                    </div>
+                  )
+                })}
+              </div>
             </div>
           )}
 

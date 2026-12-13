@@ -3003,6 +3003,8 @@ const UI_TEXT: { key: string; category: string; valueFr: string; valueEn?: strin
   { key: "organizers.hero.eyebrow", category: "organizers", valueFr: "L'équipe", valueEn: "The team" },
   { key: "organizers.hero.subtitle", category: "organizers", valueFr: "L'équipe derrière PMO Mastery, engagée pour l'excellence du PMO en Tunisie et dans la région MENA.", valueEn: "The team behind PMO Mastery, committed to PMO excellence in Tunisia and the MENA region." },
   { key: "organizers.hero.title", category: "organizers", valueFr: "Organisateurs", valueEn: "Organizers" },
+  { key: "organizers.team.intro", category: "organizers", valueFr: "Les femmes et les hommes qui font vivre PMO Mastery 2027.", valueEn: "The people who bring PMO Mastery 2027 to life." },
+  { key: "organizers.team.title", category: "organizers", valueFr: "Équipe organisatrice 2027", valueEn: "2027 organising team" },
   { key: "organizers.website", category: "organizers", valueFr: "Site web", valueEn: "Website" },
   { key: "partners.becomePartner", category: "partners", valueFr: "Devenir partenaire", valueEn: "Become a partner" },
   { key: "partners.becomePartnerDesc", category: "partners", valueFr: "Vous souhaitez associer votre marque à PMO Mastery ? Contactez notre équipe pour découvrir nos offres de partenariat.", valueEn: "Want to associate your brand with PMO Mastery? Contact our team to discover our partnership offers." },

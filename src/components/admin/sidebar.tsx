@@ -7,6 +7,7 @@ import {
   LayoutDashboard,
   CalendarDays,
   Users,
+  UsersRound,
   Clock3,
   Ticket,
   Building2,
@@ -58,6 +59,7 @@ const NAV_GROUPS: NavGroup[] = [
     label: "Organisation",
     items: [
       { label: "Organisateurs", href: "/admin/organizers", icon: Building2 },
+      { label: "Équipe", href: "/admin/team", icon: UsersRound },
       { label: "Partenaires", href: "/admin/partners", icon: Handshake },
       { label: "Popups", href: "/admin/popups", icon: MessageSquareText },
     ],

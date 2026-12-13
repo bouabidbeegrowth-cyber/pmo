@@ -83,6 +83,7 @@ model Event {
   organizers          Organizer[]
   partners            Partner[]
   popups              Popup[]
+  teamMembers         TeamMember[]
   galleryItems        GalleryItem[]
   contactInfo         ContactInfo?
   websiteSections     WebsiteSection[]
@@ -412,6 +413,24 @@ model Partner {
 // Popups — admin-managed social-proof / announcement bubbles that cycle on
 // the public site (photo, name, short message, optional link).
 // ---------------------------------------------------------------------------
+
+model TeamMember {
+  id           String   @id @default(cuid())
+  eventId      String
+  name         String
+  roleFr       String?
+  roleEn       String?
+  photo        String?
+  linkedinUrl  String?
+  isActive     Boolean  @default(true)
+  displayOrder Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  event        Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@index([eventId, isActive, displayOrder])
+}
 
 model Popup {
   id           String   @id @default(cuid())

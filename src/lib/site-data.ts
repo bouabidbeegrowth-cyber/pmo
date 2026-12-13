@@ -48,6 +48,10 @@ export async function getActiveEvent() {
         where: { isActive: true },
         orderBy: [{ displayOrder: "asc" }, { name: "asc" }],
       },
+      teamMembers: {
+        where: { isActive: true },
+        orderBy: [{ displayOrder: "asc" }, { createdAt: "asc" }],
+      },
       popups: {
         where: { isActive: true },
         orderBy: [{ displayOrder: "asc" }, { createdAt: "asc" }],
