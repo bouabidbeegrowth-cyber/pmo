@@ -18,6 +18,7 @@ import { SpeakersHomePreview } from "@/components/public/speakers-home-preview"
 import { PassesHomePreview } from "@/components/public/passes-home-preview"
 import { OriginMessage } from "@/components/public/sections/origin-message"
 import { AboutContent } from "@/components/public/sections/about-content"
+import { FormatSection } from "@/components/public/sections/format-section"
 import { GalleryGrid } from "@/components/public/gallery-grid"
 import { SmartMapButton } from "@/components/public/smart-map-button"
 import { EventStructuredData } from "@/components/public/structured-data"
@@ -151,6 +152,7 @@ export default async function HomePage() {
   const heroSection = event.websiteSections.find((s) => s.sectionKey === "HERO")
   const whySection = event.websiteSections.find((s) => s.sectionKey === "WHY_PARTICIPATE")
   const aboutSection = event.websiteSections.find((s) => s.sectionKey === "ABOUT")
+  const formatSection = event.websiteSections.find((s) => s.sectionKey === "FORMAT")
   const countdownSection = event.websiteSections.find((s) => s.sectionKey === "COUNTDOWN")
   const chairmanSection = event.websiteSections.find((s) => s.sectionKey === "CHAIRMAN_MESSAGE")
   const showCountdown = countdownSection?.isActive !== false
@@ -170,6 +172,14 @@ export default async function HomePage() {
   const aboutSubtitle = pick(aboutSection?.subtitleFr, aboutSection?.subtitleEn, locale) ?? ""
   const aboutBullets = (aboutSection?.benefits ?? []).map((b) => pick(b.titleFr, b.titleEn, locale) ?? "").filter(Boolean)
   const aboutBg = aboutSection?.backgroundImage ?? null
+
+  const formatEyebrow = pick(formatSection?.titleFr, formatSection?.titleEn, locale) ?? ""
+  const formatHeading = pick(formatSection?.subtitleFr, formatSection?.subtitleEn, locale) ?? ""
+  const formatText = pick(formatSection?.descriptionFr, formatSection?.descriptionEn, locale) ?? ""
+  const formatItems = (formatSection?.benefits ?? [])
+    .filter((b) => b.isActive)
+    .map((b) => ({ icon: b.icon, title: pick(b.titleFr, b.titleEn, locale) ?? "" }))
+    .filter((b) => b.title)
 
   const chairmanTitle = pick(chairmanSection?.titleFr, chairmanSection?.titleEn, locale) ?? ""
   const chairmanDesc = pick(chairmanSection?.descriptionFr, chairmanSection?.descriptionEn, locale) ?? ""
@@ -306,6 +316,17 @@ export default async function HomePage() {
           <p className="mt-8 text-sm italic text-muted-foreground">{t.conversationsFootnote}</p>
         </div>
       </section>
+
+      {/* ====================== FORMAT (décideurs) ====================== */}
+      {formatSection && formatSection.isActive !== false && (formatHeading || formatItems.length > 0) && (
+        <FormatSection
+          eyebrow={formatEyebrow}
+          heading={formatHeading}
+          text={formatText}
+          image={formatSection.backgroundImage}
+          items={formatItems}
+        />
+      )}
 
       {/* ========================= ABOUT ========================= */}
       {aboutSection?.isActive !== false && (

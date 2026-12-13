@@ -30,6 +30,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
+import { ICON_NAMES } from "@/components/public/benefit-icon"
 import { Loader2, Save, Plus, Trash2, GripVertical, Phone, Mail, MapPin, Clock3, ArrowRight, AlertTriangle } from "lucide-react"
 import { toast } from "sonner"
 
@@ -77,25 +78,13 @@ interface ContactInfo {
   websiteUrl?: string | null
 }
 
-const ICON_OPTIONS = [
-  "Sparkles",
-  "Rocket",
-  "Users",
-  "TrendingUp",
-  "Target",
-  "Award",
-  "Lightbulb",
-  "Globe",
-  "Network",
-  "Brain",
-  "Zap",
-  "Compass",
-]
+const ICON_OPTIONS = ICON_NAMES
 
 const SECTION_LABELS: Record<string, string> = {
   HERO: "Hero",
   WHY_PARTICIPATE: "Pourquoi y participer",
   ABOUT: "À propos",
+  FORMAT: "Format",
   CHAIRMAN_MESSAGE: "Message du/de la Président(e)",
   GALLERY_HERO: "Hero Galerie",
   PASSES_HERO: "Hero Pass",
@@ -122,7 +111,7 @@ export default function ContentPage() {
         map[s.sectionKey] = s
       }
       // Ensure all sections exist locally (even if not in DB yet)
-      for (const k of ["HERO", "WHY_PARTICIPATE", "ABOUT", "CHAIRMAN_MESSAGE", "GALLERY_HERO", "PASSES_HERO", "COUNTDOWN", "FOOTER"]) {
+      for (const k of ["HERO", "WHY_PARTICIPATE", "ABOUT", "FORMAT", "CHAIRMAN_MESSAGE", "GALLERY_HERO", "PASSES_HERO", "COUNTDOWN", "FOOTER"]) {
         if (!map[k]) {
           map[k] = {
             id: "",
@@ -139,7 +128,7 @@ export default function ContentPage() {
             backgroundImage: null,
             secondaryImage: null,
             isActive: true,
-            benefits: k === "WHY_PARTICIPATE" || k === "ABOUT" ? [] : undefined,
+            benefits: k === "WHY_PARTICIPATE" || k === "ABOUT" || k === "FORMAT" ? [] : undefined,
           }
         }
       }
@@ -370,6 +359,7 @@ export default function ContentPage() {
           <TabsTrigger value="HERO">Hero</TabsTrigger>
           <TabsTrigger value="WHY_PARTICIPATE">Pourquoi</TabsTrigger>
           <TabsTrigger value="ABOUT">À propos</TabsTrigger>
+          <TabsTrigger value="FORMAT">Format</TabsTrigger>
           <TabsTrigger value="CHAIRMAN_MESSAGE">Message</TabsTrigger>
           <TabsTrigger value="GALLERY_HERO">Hero Galerie</TabsTrigger>
           <TabsTrigger value="PASSES_HERO">Hero Pass</TabsTrigger>
@@ -576,6 +566,78 @@ export default function ContentPage() {
               {renderBenefitsEditor("ABOUT")}
             </div>
             <SaveButton onClick={() => saveSection("ABOUT")} saving={savingKey === "ABOUT"} />
+          </FormCard>
+        </TabsContent>
+
+        {/* FORMAT */}
+        <TabsContent value="FORMAT">
+          <FormCard
+            title="Un format pensé pour les décideurs"
+            description="Section de la page d'accueil : étiquette rose, titre, texte, image et liste d'éléments avec icône."
+          >
+            <div className="space-y-5">
+              <div className="grid sm:grid-cols-2 gap-4">
+                <Field label="Étiquette rose (FR)">
+                  <Input
+                    value={sections.FORMAT?.titleFr ?? ""}
+                    onChange={(e) => updateSection("FORMAT", { titleFr: e.target.value })}
+                    placeholder="Une expérience internationale"
+                  />
+                </Field>
+                <Field label="Pink label (EN)">
+                  <Input
+                    value={sections.FORMAT?.titleEn ?? ""}
+                    onChange={(e) => updateSection("FORMAT", { titleEn: e.target.value })}
+                  />
+                </Field>
+              </div>
+              <div className="grid sm:grid-cols-2 gap-4">
+                <Field label="Titre principal (FR)">
+                  <Input
+                    value={sections.FORMAT?.subtitleFr ?? ""}
+                    onChange={(e) => updateSection("FORMAT", { subtitleFr: e.target.value })}
+                    placeholder="Un format pensé pour les décideurs"
+                  />
+                </Field>
+                <Field label="Main heading (EN)">
+                  <Input
+                    value={sections.FORMAT?.subtitleEn ?? ""}
+                    onChange={(e) => updateSection("FORMAT", { subtitleEn: e.target.value })}
+                  />
+                </Field>
+              </div>
+              <Field label="Texte (FR)">
+                <Textarea
+                  value={sections.FORMAT?.descriptionFr ?? ""}
+                  onChange={(e) => updateSection("FORMAT", { descriptionFr: e.target.value })}
+                  rows={3}
+                />
+              </Field>
+              <Field label="Text (EN)">
+                <Textarea
+                  value={sections.FORMAT?.descriptionEn ?? ""}
+                  onChange={(e) => updateSection("FORMAT", { descriptionEn: e.target.value })}
+                  rows={3}
+                />
+              </Field>
+              <ImageUploader
+                label="Image"
+                value={sections.FORMAT?.backgroundImage}
+                onChange={(url) => updateSection("FORMAT", { backgroundImage: url })}
+                aspectRatio="wide"
+              />
+              {renderBenefitsEditor("FORMAT")}
+              <div className="flex items-center justify-between p-3 rounded-lg border">
+                <div>
+                  <Label className="text-sm">Afficher sur la page d'accueil</Label>
+                </div>
+                <Switch
+                  checked={sections.FORMAT?.isActive ?? true}
+                  onCheckedChange={(v) => updateSection("FORMAT", { isActive: v })}
+                />
+              </div>
+            </div>
+            <SaveButton onClick={() => saveSection("FORMAT")} saving={savingKey === "FORMAT"} />
           </FormCard>
         </TabsContent>
 
