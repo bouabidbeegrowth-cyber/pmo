@@ -13,6 +13,7 @@ import type { Metadata } from "next"
 import { getLocale, getActiveEvent, getHomepageGallery, getUiText, pick } from "@/lib/site-data"
 import { buildPageMetadata } from "@/lib/seo"
 import { venueAddressLines, venueAddressLine } from "@/lib/venue"
+import { sessionTypeLabelsFrom } from "@/lib/programme"
 import { renderBoldText, renderAccentText, renderTriColorTagline } from "@/lib/text-format"
 import { HeroSection } from "@/components/public/hero-section"
 import { SpeakersHomePreview } from "@/components/public/speakers-home-preview"
@@ -20,6 +21,7 @@ import { PassesHomePreview } from "@/components/public/passes-home-preview"
 import { OriginMessage } from "@/components/public/sections/origin-message"
 import { AboutContent } from "@/components/public/sections/about-content"
 import { FormatSection } from "@/components/public/sections/format-section"
+import { ProgrammeHomePreview } from "@/components/public/programme-home-preview"
 import { GalleryGrid } from "@/components/public/gallery-grid"
 import { SmartMapButton } from "@/components/public/smart-map-button"
 import { EventStructuredData } from "@/components/public/structured-data"
@@ -458,7 +460,33 @@ export default async function HomePage() {
               <p className="text-muted-foreground text-lg">{t.programmeSubtitle}</p>
             </div>
 
-            <div className="text-center mt-2">
+            <ProgrammeHomePreview
+              days={event.programmeDays.map((d) => ({
+                id: d.id,
+                nameFr: d.nameFr,
+                nameEn: d.nameEn,
+                date: d.date.toISOString(),
+                sessions: d.sessions.map((s) => ({
+                  id: s.id,
+                  startTime: s.startTime,
+                  endTime: s.endTime,
+                  titleFr: s.titleFr,
+                  titleEn: s.titleEn,
+                  sessionType: s.sessionType,
+                  isHeader: s.isHeader,
+                  speakers: s.speakers.map((ss) => ({ speaker: ss.speaker })),
+                  moderator: s.moderator,
+                })),
+              }))}
+              locale={locale}
+              sessionTypeLabels={sessionTypeLabelsFrom(ui)}
+              moderatorLabel={ui("programme.moderator", "Modérateur")}
+              showCta={event.registrationEnabled}
+              ctaLabel={t.heroCta}
+              ctaHref="/passes"
+            />
+
+            <div className="text-center mt-10">
               <Link
                 href="/programme"
                 className="inline-flex items-center gap-2 rounded-xl border-2 border-primary/20 hover:border-primary hover:bg-primary/5 px-6 py-3 font-semibold text-primary transition-all"

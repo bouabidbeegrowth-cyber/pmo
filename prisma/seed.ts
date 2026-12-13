@@ -2969,6 +2969,7 @@ const UI_TEXT: { key: string; category: string; valueFr: string; valueEn?: strin
   { key: "programme.sessionType.WORKSHOP", category: "programme", valueFr: "Atelier", valueEn: "Workshop" },
   { key: "programme.stat.days", category: "programme", valueFr: "jours", valueEn: "days" },
   { key: "programme.stat.speakers", category: "programme", valueFr: "intervenants", valueEn: "speakers" },
+  { key: "programme.moderator", category: "programme", valueFr: "Modérateur", valueEn: "Moderator" },
   { key: "programme.stat.sessions", category: "programme", valueFr: "sessions", valueEn: "sessions" },
   { key: "programme.stat.daysStatic", category: "programme", valueFr: "2 jours", valueEn: "2 days" },
   { key: "programme.stat.sessionsStatic", category: "programme", valueFr: "4 sessions de formations", valueEn: "4 training sessions" },

@@ -125,6 +125,7 @@ export default async function ProgrammePage() {
         subtitle={t.subtitle}
         dayLabel={t.dayLabel}
         sessionTypeLabels={sessionTypeLabels}
+        moderatorLabel={ui("programme.moderator", "Modérateur")}
         showCta={event.registrationEnabled}
         ctaLabel={t.registerCta}
         ctaHref="/passes"
