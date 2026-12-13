@@ -139,7 +139,7 @@ export default function ContentPage() {
             backgroundImage: null,
             secondaryImage: null,
             isActive: true,
-            benefits: k === "WHY_PARTICIPATE" ? [] : undefined,
+            benefits: k === "WHY_PARTICIPATE" || k === "ABOUT" ? [] : undefined,
           }
         }
       }
@@ -240,6 +240,114 @@ export default function ContentPage() {
         [sectionKey]: { ...sec, benefits: sec.benefits.filter((_, i) => i !== idx) },
       }
     })
+  }
+
+  function renderBenefitsEditor(key: string) {
+    return (
+              <div>
+                <div className="flex items-center justify-between mb-3">
+                  <h4 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+                    Avantages ({sections[key]?.benefits?.length ?? 0})
+                  </h4>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={() => addBenefit(key)}
+                  >
+                    <Plus className="w-4 h-4 mr-1" />
+                    Ajouter
+                  </Button>
+                </div>
+                <div className="space-y-3">
+                  {(sections[key]?.benefits ?? []).map((b, idx) => (
+                    <div key={idx} className="rounded-xl border p-4 bg-muted/20">
+                      <div className="flex items-start gap-3">
+                        <GripVertical className="w-4 h-4 text-muted-foreground mt-2" />
+                        <div className="flex-1 grid sm:grid-cols-2 gap-3">
+                          <Field label="Icône">
+                            <Select
+                              value={b.icon ?? "Sparkles"}
+                              onValueChange={(v) => updateBenefit(key, idx, { icon: v })}
+                            >
+                              <SelectTrigger>
+                                <SelectValue />
+                              </SelectTrigger>
+                              <SelectContent>
+                                {ICON_OPTIONS.map((ic) => (
+                                  <SelectItem key={ic} value={ic}>
+                                    {ic}
+                                  </SelectItem>
+                                ))}
+                              </SelectContent>
+                            </Select>
+                          </Field>
+                          <Field label="Titre (FR)">
+                            <Input
+                              value={b.titleFr}
+                              onChange={(e) => updateBenefit(key, idx, { titleFr: e.target.value })}
+                            />
+                          </Field>
+                          <Field label="Titre (EN)">
+                            <Input
+                              value={b.titleEn ?? ""}
+                              onChange={(e) => updateBenefit(key, idx, { titleEn: e.target.value })}
+                            />
+                          </Field>
+                          <Field label="Description (FR)">
+                            <Input
+                              value={b.descriptionFr ?? ""}
+                              onChange={(e) => updateBenefit(key, idx, { descriptionFr: e.target.value })}
+                            />
+                          </Field>
+                          <div className="sm:col-span-2">
+                            <Field label="Description (EN)">
+                              <Input
+                                value={b.descriptionEn ?? ""}
+                                onChange={(e) => updateBenefit(key, idx, { descriptionEn: e.target.value })}
+                              />
+                            </Field>
+                          </div>
+                        </div>
+                        <AlertDialog>
+                          <AlertDialogTrigger asChild>
+                            <button
+                              type="button"
+                              className="p-1.5 rounded-md text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
+                            >
+                              <Trash2 className="w-4 h-4" />
+                            </button>
+                          </AlertDialogTrigger>
+                          <AlertDialogContent>
+                            <AlertDialogHeader>
+                              <AlertDialogTitle className="truncate">
+                                {b.titleFr || "Cet avantage"}
+                              </AlertDialogTitle>
+                              <AlertDialogDescription className="flex items-start gap-2 pt-2">
+                                <AlertTriangle className="w-4 h-4 text-destructive shrink-0 mt-0.5" />
+                                <span>
+                                  Cet avantage sera retiré de la liste. Cliquez « Enregistrer » pour rendre la
+                                  suppression définitive.
+                                </span>
+                              </AlertDialogDescription>
+                            </AlertDialogHeader>
+                            <AlertDialogFooter>
+                              <AlertDialogCancel>Annuler</AlertDialogCancel>
+                              <AlertDialogAction
+                                onClick={() => removeBenefit(key, idx)}
+                                className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                              >
+                                Retirer
+                              </AlertDialogAction>
+                            </AlertDialogFooter>
+                          </AlertDialogContent>
+                        </AlertDialog>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+    )
   }
 
   if (loading) {
@@ -345,7 +453,7 @@ export default function ContentPage() {
 
         {/* WHY PARTICIPATE */}
         <TabsContent value="WHY_PARTICIPATE">
-          <FormCard title="Pourquoi y participer ?" description="Section benefits + texte d'intro.">
+          <FormCard title="Pourquoi y participer ?" description="Étiquette, titre principal, texte d'intro et image.">
             <div className="space-y-5">
               <div className="grid sm:grid-cols-2 gap-4">
                 <Field label="Étiquette rose (FR)">
@@ -402,110 +510,6 @@ export default function ContentPage() {
                 onChange={(url) => updateSection("WHY_PARTICIPATE", { backgroundImage: url })}
                 aspectRatio="portrait"
               />
-
-              <div>
-                <div className="flex items-center justify-between mb-3">
-                  <h4 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-                    Avantages ({sections.WHY_PARTICIPATE?.benefits?.length ?? 0})
-                  </h4>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    onClick={() => addBenefit("WHY_PARTICIPATE")}
-                  >
-                    <Plus className="w-4 h-4 mr-1" />
-                    Ajouter
-                  </Button>
-                </div>
-                <div className="space-y-3">
-                  {(sections.WHY_PARTICIPATE?.benefits ?? []).map((b, idx) => (
-                    <div key={idx} className="rounded-xl border p-4 bg-muted/20">
-                      <div className="flex items-start gap-3">
-                        <GripVertical className="w-4 h-4 text-muted-foreground mt-2" />
-                        <div className="flex-1 grid sm:grid-cols-2 gap-3">
-                          <Field label="Icône">
-                            <Select
-                              value={b.icon ?? "Sparkles"}
-                              onValueChange={(v) => updateBenefit("WHY_PARTICIPATE", idx, { icon: v })}
-                            >
-                              <SelectTrigger>
-                                <SelectValue />
-                              </SelectTrigger>
-                              <SelectContent>
-                                {ICON_OPTIONS.map((ic) => (
-                                  <SelectItem key={ic} value={ic}>
-                                    {ic}
-                                  </SelectItem>
-                                ))}
-                              </SelectContent>
-                            </Select>
-                          </Field>
-                          <Field label="Titre (FR)">
-                            <Input
-                              value={b.titleFr}
-                              onChange={(e) => updateBenefit("WHY_PARTICIPATE", idx, { titleFr: e.target.value })}
-                            />
-                          </Field>
-                          <Field label="Titre (EN)">
-                            <Input
-                              value={b.titleEn ?? ""}
-                              onChange={(e) => updateBenefit("WHY_PARTICIPATE", idx, { titleEn: e.target.value })}
-                            />
-                          </Field>
-                          <Field label="Description (FR)">
-                            <Input
-                              value={b.descriptionFr ?? ""}
-                              onChange={(e) => updateBenefit("WHY_PARTICIPATE", idx, { descriptionFr: e.target.value })}
-                            />
-                          </Field>
-                          <div className="sm:col-span-2">
-                            <Field label="Description (EN)">
-                              <Input
-                                value={b.descriptionEn ?? ""}
-                                onChange={(e) => updateBenefit("WHY_PARTICIPATE", idx, { descriptionEn: e.target.value })}
-                              />
-                            </Field>
-                          </div>
-                        </div>
-                        <AlertDialog>
-                          <AlertDialogTrigger asChild>
-                            <button
-                              type="button"
-                              className="p-1.5 rounded-md text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
-                            >
-                              <Trash2 className="w-4 h-4" />
-                            </button>
-                          </AlertDialogTrigger>
-                          <AlertDialogContent>
-                            <AlertDialogHeader>
-                              <AlertDialogTitle className="truncate">
-                                {b.titleFr || "Cet avantage"}
-                              </AlertDialogTitle>
-                              <AlertDialogDescription className="flex items-start gap-2 pt-2">
-                                <AlertTriangle className="w-4 h-4 text-destructive shrink-0 mt-0.5" />
-                                <span>
-                                  Cet avantage sera retiré de la liste. Cliquez « Enregistrer » pour rendre la
-                                  suppression définitive.
-                                </span>
-                              </AlertDialogDescription>
-                            </AlertDialogHeader>
-                            <AlertDialogFooter>
-                              <AlertDialogCancel>Annuler</AlertDialogCancel>
-                              <AlertDialogAction
-                                onClick={() => removeBenefit("WHY_PARTICIPATE", idx)}
-                                className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
-                              >
-                                Retirer
-                              </AlertDialogAction>
-                            </AlertDialogFooter>
-                          </AlertDialogContent>
-                        </AlertDialog>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
             </div>
             <SaveButton onClick={() => saveSection("WHY_PARTICIPATE")} saving={savingKey === "WHY_PARTICIPATE"} />
           </FormCard>
@@ -513,7 +517,7 @@ export default function ContentPage() {
 
         {/* ABOUT */}
         <TabsContent value="ABOUT">
-          <FormCard title="À propos de l'événement">
+          <FormCard title="À propos de l'événement" description="Texte, sous-titre, image et liste d'avantages (cases à cocher) affichés sous le texte.">
             <div className="space-y-5">
               <div className="grid sm:grid-cols-2 gap-4">
                 <Field label="Titre (FR)">
@@ -529,6 +533,26 @@ export default function ContentPage() {
                   />
                 </Field>
               </div>
+              <div className="grid sm:grid-cols-2 gap-4">
+                <Field label="Sous-titre (FR)">
+                  <Input
+                    value={sections.ABOUT?.subtitleFr ?? ""}
+                    onChange={(e) => updateSection("ABOUT", { subtitleFr: e.target.value })}
+                    placeholder="Deux journées, deux expériences complémentaires."
+                  />
+                </Field>
+                <Field label="Subtitle (EN)">
+                  <Input
+                    value={sections.ABOUT?.subtitleEn ?? ""}
+                    onChange={(e) => updateSection("ABOUT", { subtitleEn: e.target.value })}
+                    placeholder="Two days, two complementary experiences."
+                  />
+                </Field>
+              </div>
+              <p className="text-xs text-muted-foreground -mt-2">
+                Dans la description : séparez les paragraphes par une ligne vide. Le 1er paragraphe est la phrase d'accroche
+                (en plus gros), le sous-titre s'affiche juste après. Entourez de **doubles astérisques** les mots à mettre en gras.
+              </p>
               <Field label="Description (FR)">
                 <Textarea
                   value={sections.ABOUT?.descriptionFr ?? ""}
@@ -549,6 +573,7 @@ export default function ContentPage() {
                 onChange={(url) => updateSection("ABOUT", { backgroundImage: url })}
                 aspectRatio="wide"
               />
+              {renderBenefitsEditor("ABOUT")}
             </div>
             <SaveButton onClick={() => saveSection("ABOUT")} saving={savingKey === "ABOUT"} />
           </FormCard>

@@ -1709,34 +1709,14 @@ async function main() {
       sectionKey: "ABOUT",
       titleFr: "À propos de PMO Mastery 2027",
       titleEn: "About PMO Mastery 2027",
-      subtitleFr: null,
-      subtitleEn: null,
-      descriptionFr: "PMO Mastery est né d'un vide : en Afrique francophone, la fonction PMO grandit vite, mais sans lieu commun pour se former, se benchmarker et se rencontrer. La première édition a comblé ce vide et prouvé qu'un rendez-vous francophone dédié au PMO avait sa place.\n\nPensé comme une biennale, l'événement vise à devenir le rendez-vous francophone de référence du PMO. Cette deuxième édition franchit un palier : un format en deux temps (masterclasses puis conférence plénière), des partenariats structurants avec des organismes régionaux, et un rayonnement élargi aux banques, aux porteurs de projets et aux étudiants — les prochains bâtisseurs de la fonction.",
-      descriptionEn: "PMO Mastery was born out of a gap: in French-speaking Africa, the PMO function is growing fast, but without a common place to learn, benchmark, and connect. The first edition filled that gap and proved that a French-speaking event dedicated to the PMO had its place.\nDesigned as a biennial event, it has a clear ambition: to become the go-to French-speaking event for the PMO. This second edition raises the bar with a two-part format (masterclasses followed by a plenary conference), structuring regional partnerships, and a wider reach to banks, project sponsors and students — the function's next builders.",
+      subtitleFr: "Deux journées, deux expériences complémentaires.",
+      subtitleEn: "Two days, two complementary experiences.",
+      descriptionFr: "Vous ne repartez pas simplement avec des idées. Vous repartez avec des connexions, des méthodes concrètes et une longueur d'avance.\n\n**Jour 1 – Apprendre, expérimenter, agir.** Des masterclasses en petit comité, animées par des experts et des praticiens de terrain, pour approfondir vos enjeux, confronter vos pratiques et repartir avec des solutions directement applicables.\n\n**Jour 2 – Prendre de la hauteur et influencer les décisions.** Des keynotes inspirantes, des panels de haut niveau et des échanges avec des dirigeants, des décideurs et des acteurs clés de la transformation.",
+      descriptionEn: "You don't just leave with ideas. You leave with connections, concrete methods and a head start.\n\n**Day 1 – Learn, experiment, act.** Small-group masterclasses led by experts and field practitioners, to dig into your challenges, compare your practices and leave with directly applicable solutions.\n\n**Day 2 – Rise above and influence decisions.** Inspiring keynotes, high-level panels and exchanges with executives, decision-makers and key players of transformation.",
       ctaTextFr: null,
       ctaTextEn: null,
       ctaUrl: null,
       backgroundImage: "/uploads/7464271d-2756-4c8d-8218-6ebb23579f51.webp",
-      isActive: true,
-    },
-  })
-
-  await db.websiteSection.create({
-    data: {
-      id: "cmu2vbhfg00017v3ojqmndkon",
-      eventId: "cmtve4rp700047v8g9iv0snfz",
-      sectionKey: "WHY_PARTICIPATE",
-      titleFr: "Pourquoi PMO MASTERY 2027 ?",
-      titleEn: "Why PMO MASTERY 2027?",
-      // **…** marks the words rendered with the brand gradient (see renderAccentText).
-      subtitleFr: "Une nouvelle génération de PMO **se construit maintenant.**",
-      subtitleEn: "A new generation of PMOs is **being built right now.**",
-      descriptionFr: "Les organisations évoluent dans un environnement plus complexe, plus incertain et plus exigeant. Dans ce contexte, les PMO ne peuvent plus se limiter à leur rôle traditionnel de suivi et de reporting.\n\nLa résilience, la capacité de décision et la création de valeur deviennent des enjeux stratégiques portés au plus haut niveau de l'entreprise.",
-      descriptionEn: "Organisations are operating in a more complex, uncertain and demanding environment. In this context, PMOs can no longer limit themselves to their traditional role of tracking and reporting.\n\nResilience, decision-making capacity and value creation are becoming strategic priorities, driven at the highest level of the organisation.",
-      ctaTextFr: null,
-      ctaTextEn: null,
-      ctaUrl: null,
-      backgroundImage: "/uploads/5fcec6cb-85f3-4910-89d9-5372d4122902.webp",
       isActive: true,
       benefits: {
         create: [
@@ -1782,6 +1762,26 @@ async function main() {
           },
         ],
       },
+    },
+  })
+
+  await db.websiteSection.create({
+    data: {
+      id: "cmu2vbhfg00017v3ojqmndkon",
+      eventId: "cmtve4rp700047v8g9iv0snfz",
+      sectionKey: "WHY_PARTICIPATE",
+      titleFr: "Pourquoi PMO MASTERY 2027 ?",
+      titleEn: "Why PMO MASTERY 2027?",
+      // **…** marks the words rendered with the brand gradient (see renderAccentText).
+      subtitleFr: "Une nouvelle génération de PMO **se construit maintenant.**",
+      subtitleEn: "A new generation of PMOs is **being built right now.**",
+      descriptionFr: "Les organisations évoluent dans un environnement plus complexe, plus incertain et plus exigeant. Dans ce contexte, les PMO ne peuvent plus se limiter à leur rôle traditionnel de suivi et de reporting.\n\nLa résilience, la capacité de décision et la création de valeur deviennent des enjeux stratégiques portés au plus haut niveau de l'entreprise.",
+      descriptionEn: "Organisations are operating in a more complex, uncertain and demanding environment. In this context, PMOs can no longer limit themselves to their traditional role of tracking and reporting.\n\nResilience, decision-making capacity and value creation are becoming strategic priorities, driven at the highest level of the organisation.",
+      ctaTextFr: null,
+      ctaTextEn: null,
+      ctaUrl: null,
+      backgroundImage: "/uploads/5fcec6cb-85f3-4910-89d9-5372d4122902.webp",
+      isActive: true,
     },
   })
 

@@ -29,6 +29,7 @@ import { PageHero } from "@/components/public/page-hero"
 import { Countdown } from "@/components/public/countdown"
 import { SmartMapButton } from "@/components/public/smart-map-button"
 import { EventStructuredData, BreadcrumbStructuredData } from "@/components/public/structured-data"
+import { AboutContent } from "@/components/public/sections/about-content"
 
 export const dynamic = "force-dynamic"
 
@@ -113,6 +114,8 @@ export default async function EvenementPage() {
   const whyBenefits = whySection?.benefits ?? []
   const aboutTitle = pick(aboutSection?.titleFr, aboutSection?.titleEn, locale) ?? t.aboutTitle
   const aboutDesc = pick(aboutSection?.descriptionFr, aboutSection?.descriptionEn, locale) ?? ""
+  const aboutSubtitle = pick(aboutSection?.subtitleFr, aboutSection?.subtitleEn, locale) ?? ""
+  const aboutBullets = (aboutSection?.benefits ?? []).map((b) => pick(b.titleFr, b.titleEn, locale) ?? "").filter(Boolean)
   const aboutBg = aboutSection?.backgroundImage ?? null
 
   const eventDateStr = event.endDate
@@ -184,21 +187,12 @@ export default async function EvenementPage() {
         <section className="py-20 sm:py-24 bg-background relative overflow-hidden">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
-              <div className="flex flex-col items-start justify-center">
-                <div className="inline-flex items-center gap-2 rounded-full bg-pmo-gold/10 border border-pmo-gold/20 px-4 py-1.5 text-xs uppercase tracking-widest text-pmo-gold mb-4">
-                  <Award className="w-3.5 h-3.5" />
-                  {t.aboutTitle}
-                </div>
-                <h2 className="font-display text-3xl sm:text-4xl font-bold mb-5 text-balance">{aboutTitle}</h2>
-                <div className="prose prose-lg max-w-none text-muted-foreground">
-                  {(aboutDesc ?? "")
-                    .split("\n")
-                    .filter((p) => p.trim().length > 0)
-                    .map((paragraph, i) => (
-                      <p key={i} className="leading-relaxed mb-4">{renderBoldText(paragraph)}</p>
-                    ))}
-                </div>
-              </div>
+              <AboutContent
+                title={aboutTitle}
+                subtitle={aboutSubtitle || undefined}
+                body={aboutDesc}
+                bullets={aboutBullets}
+              />
 
               {/* Event meta card */}
               <div className="relative h-[320px]">

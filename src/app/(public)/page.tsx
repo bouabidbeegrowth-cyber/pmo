@@ -5,10 +5,8 @@ import {
   Calendar,
   MapPin,
   ArrowRight,
-  Award,
   Network,
   Ticket,
-  Check,
   Images,
 } from "lucide-react"
 import type { Metadata } from "next"
@@ -19,6 +17,7 @@ import { HeroSection } from "@/components/public/hero-section"
 import { SpeakersHomePreview } from "@/components/public/speakers-home-preview"
 import { PassesHomePreview } from "@/components/public/passes-home-preview"
 import { OriginMessage } from "@/components/public/sections/origin-message"
+import { AboutContent } from "@/components/public/sections/about-content"
 import { GalleryGrid } from "@/components/public/gallery-grid"
 import { SmartMapButton } from "@/components/public/smart-map-button"
 import { EventStructuredData } from "@/components/public/structured-data"
@@ -163,11 +162,12 @@ export default async function HomePage() {
   const whyTitle = pick(whySection?.titleFr, whySection?.titleEn, locale) ?? t.whyTitle
   const whySubtitle = pick(whySection?.subtitleFr, whySection?.subtitleEn, locale) || whyTitle
   const whyDesc = pick(whySection?.descriptionFr, whySection?.descriptionEn, locale) ?? ""
-  const whyBenefits = whySection?.benefits ?? []
   const whyBg = whySection?.backgroundImage ?? null
 
   const aboutTitle = pick(aboutSection?.titleFr, aboutSection?.titleEn, locale) ?? t.aboutTitle
   const aboutDesc = pick(aboutSection?.descriptionFr, aboutSection?.descriptionEn, locale) ?? ""
+  const aboutSubtitle = pick(aboutSection?.subtitleFr, aboutSection?.subtitleEn, locale) ?? ""
+  const aboutBullets = (aboutSection?.benefits ?? []).map((b) => pick(b.titleFr, b.titleEn, locale) ?? "").filter(Boolean)
   const aboutBg = aboutSection?.backgroundImage ?? null
 
   const chairmanTitle = pick(chairmanSection?.titleFr, chairmanSection?.titleEn, locale) ?? ""
@@ -248,7 +248,7 @@ export default async function HomePage() {
       </section>
 
       {/* ====================== WHY PARTICIPATE ====================== */}
-      {whySection?.isActive !== false && (whyDesc || whyBenefits.length > 0) && (
+      {whySection?.isActive !== false && whyDesc && (
         <section className="py-20 sm:py-28 bg-white relative overflow-hidden">
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
@@ -269,22 +269,6 @@ export default async function HomePage() {
                     {whyDesc.split("\n").filter((p) => p.trim().length > 0).map((paragraph, i) => (
                       <p key={i} className="mb-3">{paragraph}</p>
                     ))}
-                  </div>
-                )}
-
-                {whyBenefits.length > 0 && (
-                  <div className="grid sm:grid-cols-2 gap-x-6 gap-y-4">
-                    {whyBenefits.map((benefit) => {
-                      const title = pick(benefit.titleFr, benefit.titleEn, locale) ?? ""
-                      return (
-                        <div key={benefit.id} className="flex items-start gap-3">
-                          <span className="hero-btn-gradient shrink-0 w-6 h-6 rounded-full flex items-center justify-center mt-0.5">
-                            <Check className="w-3.5 h-3.5 text-white" />
-                          </span>
-                          <span className="text-sm font-medium text-foreground leading-snug">{title}</span>
-                        </div>
-                      )
-                    })}
                   </div>
                 )}
               </div>
@@ -326,20 +310,12 @@ export default async function HomePage() {
         <section className="py-20 sm:py-28 bg-background relative overflow-hidden">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
-              <div className="flex flex-col items-start justify-center">
-                <div className="inline-flex items-center gap-2 rounded-full bg-pmo-gold/10 border border-pmo-gold/20 px-4 py-1.5 text-xs uppercase tracking-widest text-pmo-gold mb-4">
-                  <Award className="w-3.5 h-3.5" />
-                  {t.aboutTitle}
-                </div>
-                <h2 className="font-display text-3xl sm:text-4xl font-bold mb-5 text-balance">{aboutTitle}</h2>
-                <div className="prose prose-lg max-w-none text-muted-foreground">
-                  {(aboutDesc ?? "")
-                    .split("\n")
-                    .filter((p) => p.trim().length > 0)
-                    .map((paragraph, i) => (
-                      <p key={i} className="leading-relaxed mb-4">{renderBoldText(paragraph)}</p>
-                    ))}
-                </div>
+              <AboutContent
+                title={aboutTitle}
+                subtitle={aboutSubtitle || undefined}
+                body={aboutDesc}
+                bullets={aboutBullets}
+              >
                 <div className="mt-6 flex flex-wrap gap-3">
                   <Link
                     href="/evenement"
@@ -349,7 +325,7 @@ export default async function HomePage() {
                     <ArrowRight className="w-4 h-4" />
                   </Link>
                 </div>
-              </div>
+              </AboutContent>
 
               {/* Event meta card */}
               <div className="relative h-[320px]">
