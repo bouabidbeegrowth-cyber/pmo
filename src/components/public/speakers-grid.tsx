@@ -31,9 +31,11 @@ interface Props {
     viewProfile: string
     biography: string
   }
+  /** Optional centred sentence above the search box. */
+  intro?: string
 }
 
-export function SpeakersGrid({ speakers, locale, labels }: Props) {
+export function SpeakersGrid({ speakers, locale, labels, intro }: Props) {
   const [selected, setSelected] = useState<Speaker | null>(null)
   const [query, setQuery] = useState("")
 
@@ -55,6 +57,12 @@ export function SpeakersGrid({ speakers, locale, labels }: Props) {
     <section className="py-12 sm:py-16 bg-pmo-light-bg relative overflow-hidden">
       <div className="absolute inset-0 bg-grid-dark opacity-50" />
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {intro && (
+          <p className="mb-8 mx-auto max-w-3xl text-center text-lg sm:text-xl text-pmo-text-navy/80 leading-relaxed">
+            {intro}
+          </p>
+        )}
+
         {/* Search */}
         <div className="mb-8 max-w-md mx-auto">
           <div className="relative">

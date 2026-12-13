@@ -18,9 +18,9 @@ export async function generateMetadata(): Promise<Metadata> {
       titleFr: "Les voix qui façonnent le PMO",
       titleEn: "The voices shaping the PMO",
       descriptionFr:
-        "Des experts reconnus, des leaders inspirants et des praticiens de renom partagent leur vision du PMO du futur.",
+        "Des leaders, experts et praticiens qui partagent leurs expériences, confrontent leurs visions et contribuent à façonner l'avenir du PMO.",
       descriptionEn:
-        "Recognized experts, inspiring leaders and renowned practitioners share their vision of the PMO of the future.",
+        "Leaders, experts and practitioners who share their experience, compare their visions and help shape the future of the PMO.",
     },
   })
 }
@@ -33,7 +33,8 @@ export default async function IntervenantsPage() {
   const t = {
     eyebrow: ui("speakers.hero.eyebrow", "Intervenants"),
     title: ui("speakers.hero.title", "Les voix qui façonnent le PMO"),
-    subtitle: ui("speakers.hero.subtitle", "Des experts reconnus, des leaders inspirants et des praticiens de renom partagent leur vision du PMO du futur."),
+    subtitle: ui("speakers.hero.subtitle", "Des leaders, experts et praticiens qui partagent leurs expériences, confrontent leurs visions et contribuent à façonner l'avenir du PMO."),
+    intro: ui("speakers.intro", "Des parcours inspirants, des expertises complémentaires : voici nos intervenants 2027."),
     statSpeakers: ui("speakers.stat.speakers", "intervenants"),
     emptyState: ui("speakers.emptyState", "Les intervenants seront bientôt annoncés."),
   }
@@ -69,7 +70,7 @@ export default async function IntervenantsPage() {
       </section>
 
       {speakers.length > 0 ? (
-        <SpeakersGrid speakers={speakers} locale={locale} labels={gridLabels} />
+        <SpeakersGrid speakers={speakers} locale={locale} labels={gridLabels} intro={t.intro} />
       ) : (
         <div className="py-24 text-center">
           <p className="text-muted-foreground">{t.emptyState}</p>
