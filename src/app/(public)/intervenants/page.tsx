@@ -15,8 +15,8 @@ export async function generateMetadata(): Promise<Metadata> {
     path: "/intervenants",
     locale,
     defaults: {
-      titleFr: "Intervenants",
-      titleEn: "Speakers",
+      titleFr: "Les voix qui façonnent le PMO",
+      titleEn: "The voices shaping the PMO",
       descriptionFr:
         "Des experts reconnus, des leaders inspirants et des praticiens de renom partagent leur vision du PMO du futur.",
       descriptionEn:
@@ -31,8 +31,8 @@ export default async function IntervenantsPage() {
   const ui = await getUiText(locale)
 
   const t = {
-    eyebrow: ui("speakers.hero.eyebrow", "Speakers"),
-    title: ui("speakers.hero.title", "Intervenants"),
+    eyebrow: ui("speakers.hero.eyebrow", "Intervenants"),
+    title: ui("speakers.hero.title", "Les voix qui façonnent le PMO"),
     subtitle: ui("speakers.hero.subtitle", "Des experts reconnus, des leaders inspirants et des praticiens de renom partagent leur vision du PMO du futur."),
     statSpeakers: ui("speakers.stat.speakers", "intervenants"),
     emptyState: ui("speakers.emptyState", "Les intervenants seront bientôt annoncés."),
@@ -46,7 +46,7 @@ export default async function IntervenantsPage() {
   }
 
   const speakers = event?.speakers ?? []
-  const breadcrumbs = [{ href: "/", label: ui("common.breadcrumb.home", "Accueil") }, { label: t.title }]
+  const breadcrumbs = [{ href: "/", label: ui("common.breadcrumb.home", "Accueil") }, { label: ui("nav.speakers", "Intervenants") }]
 
   return (
     <>
