@@ -15,8 +15,8 @@ export async function generateMetadata(): Promise<Metadata> {
     path: "/passes",
     locale,
     defaults: {
-      titleFr: "Passes & Billets",
-      titleEn: "Passes & Tickets",
+      titleFr: "Passes & tarifs",
+      titleEn: "Passes & pricing",
       descriptionFr: "Comparez tous les passes PMO Mastery et choisissez la formule adaptée à vos besoins.",
       descriptionEn: "Compare all PMO Mastery passes and choose the formula that fits your needs.",
     },
@@ -40,8 +40,8 @@ export default async function PassesPage() {
   const heroImage = await getPassesHeroImage()
 
   const t = {
-    eyebrow: ui("passes.hero.eyebrow", "Billets"),
-    title: ui("passes.hero.title", "Passes & Billets"),
+    eyebrow: ui("passes.hero.eyebrow", "Tarifs"),
+    title: ui("passes.hero.title", "Passes & tarifs"),
     subtitle: ui("passes.hero.subtitle", "Comparez toutes les formules et choisissez celle qui vous correspond."),
     includes: ui("passes.detail.includes", "Ce pass inclut"),
     priceHt: ui("passes.detail.priceHt", "HT"),

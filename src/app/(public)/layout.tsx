@@ -61,7 +61,7 @@ export default async function PublicLayout({
     event: ui("nav.event", "Événement"),
     programme: ui("nav.event.programme", "Programme"),
     passesHeading: ui("footer.passesHeading", "Pass"),
-    passesLink: ui("nav.event.passes", "Passes & Billets"),
+    passesLink: ui("nav.event.passes", "Passes & tarifs"),
     speakers: ui("nav.speakers", "Intervenants"),
     organizers: ui("nav.organizers", "Organisateurs"),
     partners: ui("nav.partners", "Partenaires"),
