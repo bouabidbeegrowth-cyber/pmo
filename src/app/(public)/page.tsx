@@ -199,10 +199,10 @@ export default async function HomePage() {
     : venueAddressQuery
   const venueMapZoom = event.latitude != null && event.longitude != null ? "&z=16" : ""
 
-  // Speakers first, then trainers (each keeps its admin display order).
+  // Speakers first, then trainer-only people (each person once, in admin display order).
   const orderedSpeakers = [
-    ...event.speakers.filter((s) => s.kind !== "TRAINER"),
-    ...event.speakers.filter((s) => s.kind === "TRAINER"),
+    ...event.speakers.filter((s) => s.isSpeaker),
+    ...event.speakers.filter((s) => !s.isSpeaker),
   ]
   const speakersPreview = orderedSpeakers.slice(0, 4)
   const featuredPasses = event.passes.slice(0, 3)

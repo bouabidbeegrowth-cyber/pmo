@@ -30,7 +30,7 @@ export async function getActiveEvent() {
             where: { isActive: true },
             orderBy: { displayOrder: "asc" },
             include: {
-              speakers: { include: { speaker: true } },
+              speakers: { where: { speaker: { isActive: true } }, include: { speaker: true } },
               moderator: true,
             },
           },

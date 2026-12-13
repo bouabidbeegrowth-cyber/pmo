@@ -32,6 +32,12 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
     return fail("lastName cannot be empty", 400)
   }
 
+  const nextIsSpeaker = body.isSpeaker !== undefined ? !!body.isSpeaker : existing.isSpeaker
+  const nextIsTrainer = body.isTrainer !== undefined ? !!body.isTrainer : existing.isTrainer
+  if (!nextIsSpeaker && !nextIsTrainer) {
+    return fail("A person must be at least a speaker or a trainer", 400)
+  }
+
   try {
     const photo = body.photo !== undefined ? safeUrl(body.photo) : existing.photo
     const data: Prisma.SpeakerUpdateInput = {
@@ -48,7 +54,8 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
       linkedinUrl: body.linkedinUrl !== undefined ? safeUrl(body.linkedinUrl) : existing.linkedinUrl,
       websiteUrl: body.websiteUrl !== undefined ? safeUrl(body.websiteUrl) : existing.websiteUrl,
       twitterUrl: body.twitterUrl !== undefined ? safeUrl(body.twitterUrl) : existing.twitterUrl,
-      kind: body.kind === "TRAINER" ? "TRAINER" : body.kind === "SPEAKER" ? "SPEAKER" : existing.kind,
+      isSpeaker: body.isSpeaker !== undefined ? !!body.isSpeaker : existing.isSpeaker,
+      isTrainer: body.isTrainer !== undefined ? !!body.isTrainer : existing.isTrainer,
       isFeatured: body.isFeatured !== undefined ? body.isFeatured : existing.isFeatured,
       isActive: body.isActive !== undefined ? body.isActive : existing.isActive,
       displayOrder: typeof body.displayOrder === "number" ? body.displayOrder : undefined,

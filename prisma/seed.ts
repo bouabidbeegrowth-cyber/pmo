@@ -1954,7 +1954,8 @@ async function main() {
       websiteUrl: null,
       twitterUrl: null,
       isFeatured: false,
-      isActive: true,
+      // Removed from the 2027 line-up (kept in the data, hidden everywhere on the public site).
+      isActive: false,
       displayOrder: 0,
     },
   })

@@ -14,7 +14,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Loader2, Save } from "lucide-react"
 import { toast } from "sonner"
 import { slugify } from "@/lib/utils"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { Checkbox } from "@/components/ui/checkbox"
 
 interface SpeakerForm {
   id?: string
@@ -31,7 +31,8 @@ interface SpeakerForm {
   linkedinUrl?: string | null
   websiteUrl?: string | null
   twitterUrl?: string | null
-  kind: string
+  isSpeaker: boolean
+  isTrainer: boolean
   isFeatured: boolean
   isActive: boolean
   displayOrder: number
@@ -55,7 +56,8 @@ export function SpeakerForm({ initial }: { initial?: SpeakerForm }) {
       linkedinUrl: "",
       websiteUrl: "",
       twitterUrl: "",
-      kind: "SPEAKER",
+      isSpeaker: true,
+      isTrainer: false,
       isFeatured: false,
       isActive: true,
       displayOrder: 0,
@@ -78,6 +80,10 @@ export function SpeakerForm({ initial }: { initial?: SpeakerForm }) {
     e.preventDefault()
     if (!data.firstName || !data.lastName) {
       toast.error("Le prénom et le nom sont obligatoires.")
+      return
+    }
+    if (!data.isSpeaker && !data.isTrainer) {
+      toast.error("Cochez au moins un rôle : Intervenant ou Formateur.")
       return
     }
     setSaving(true)
@@ -149,16 +155,20 @@ export function SpeakerForm({ initial }: { initial?: SpeakerForm }) {
                 />
               </div>
               <div>
-                <Label className="text-sm">Type</Label>
-                <Select value={data.kind ?? "SPEAKER"} onValueChange={(v) => update("kind", v)}>
-                  <SelectTrigger className="mt-1">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="SPEAKER">Intervenant</SelectItem>
-                    <SelectItem value="TRAINER">Formateur</SelectItem>
-                  </SelectContent>
-                </Select>
+                <Label className="text-sm">Rôle</Label>
+                <div className="mt-2 space-y-2">
+                  <label className="flex items-center gap-2 text-sm cursor-pointer">
+                    <Checkbox checked={data.isSpeaker} onCheckedChange={(v) => update("isSpeaker", v === true)} />
+                    Intervenant
+                  </label>
+                  <label className="flex items-center gap-2 text-sm cursor-pointer">
+                    <Checkbox checked={data.isTrainer} onCheckedChange={(v) => update("isTrainer", v === true)} />
+                    Formateur
+                  </label>
+                </div>
+                {!data.isSpeaker && !data.isTrainer && (
+                  <p className="mt-1.5 text-xs text-destructive">Cochez au moins un rôle.</p>
+                )}
               </div>
               <div>
                 <Label className="text-sm">Ordre d'affichage</Label>

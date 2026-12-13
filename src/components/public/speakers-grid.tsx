@@ -20,7 +20,8 @@ interface Speaker {
   country?: string | null
   linkedinUrl?: string | null
   websiteUrl?: string | null
-  kind?: string
+  isSpeaker?: boolean
+  isTrainer?: boolean
 }
 
 interface Props {
@@ -58,8 +59,8 @@ export function SpeakersGrid({ speakers, locale, labels, intro }: Props) {
   }, [speakers, query, locale])
 
   const groups = [
-    { key: "SPEAKER", heading: labels.speakersHeading, note: null as string | null, items: filtered.filter((s) => s.kind !== "TRAINER") },
-    { key: "TRAINER", heading: labels.trainersHeading, note: labels.trainersNote, items: filtered.filter((s) => s.kind === "TRAINER") },
+    { key: "SPEAKER", heading: labels.speakersHeading, note: null as string | null, items: filtered.filter((s) => s.isSpeaker !== false) },
+    { key: "TRAINER", heading: labels.trainersHeading, note: labels.trainersNote, items: filtered.filter((s) => s.isTrainer === true) },
   ].filter((g) => g.items.length > 0)
 
   return (

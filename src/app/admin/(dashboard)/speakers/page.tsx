@@ -39,7 +39,8 @@ interface Speaker {
   positionEn?: string | null
   company?: string | null
   country?: string | null
-  kind?: string
+  isSpeaker?: boolean
+  isTrainer?: boolean
   isFeatured: boolean
   isActive: boolean
   displayOrder: number
@@ -132,7 +133,8 @@ export default function SpeakersListPage() {
       .filter((s) => {
         if (filter === "active" && !s.isActive) return false
         if (filter === "hidden" && s.isActive) return false
-        if (kindFilter !== "all" && (s.kind ?? "SPEAKER") !== kindFilter) return false
+        if (kindFilter === "SPEAKER" && s.isSpeaker === false) return false
+        if (kindFilter === "TRAINER" && !s.isTrainer) return false
         if (!q) return true
         const full = `${s.firstName} ${s.lastName} ${s.positionFr ?? ""} ${s.company ?? ""}`.toLowerCase()
         return full.includes(q)
@@ -279,12 +281,16 @@ export default function SpeakersListPage() {
                             {sp.firstName} {sp.lastName}
                           </Link>
                           <div className="flex items-center gap-2 mt-0.5">
-                            <Badge
-                              variant="outline"
-                              className={`text-[10px] px-1.5 py-0 ${sp.kind === "TRAINER" ? "border-pmo-pink/40 text-pmo-pink" : "border-pmo-violet/40 text-pmo-violet"}`}
-                            >
-                              {sp.kind === "TRAINER" ? "Formateur" : "Intervenant"}
-                            </Badge>
+                            {sp.isSpeaker !== false && (
+                              <Badge variant="outline" className="text-[10px] px-1.5 py-0 border-pmo-violet/40 text-pmo-violet">
+                                Intervenant
+                              </Badge>
+                            )}
+                            {sp.isTrainer && (
+                              <Badge variant="outline" className="text-[10px] px-1.5 py-0 border-pmo-pink/40 text-pmo-pink">
+                                Formateur
+                              </Badge>
+                            )}
                             {sp.country && <span className="text-xs text-muted-foreground">{sp.country}</span>}
                           </div>
                         </div>

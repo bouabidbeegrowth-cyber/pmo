@@ -234,7 +234,8 @@ model Speaker {
   linkedinUrl   String?
   websiteUrl    String?
   twitterUrl    String?
-  kind          String   @default("SPEAKER") // SPEAKER | TRAINER
+  isSpeaker     Boolean  @default(true)  // listed under "Intervenants"
+  isTrainer     Boolean  @default(false) // listed under "Formateurs" (can be both)
   isFeatured    Boolean  @default(false)
   isActive      Boolean  @default(true)
   displayOrder  Int      @default(0)

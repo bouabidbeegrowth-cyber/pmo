@@ -47,6 +47,9 @@ export async function POST(req: NextRequest) {
   if (!body.firstName || !body.lastName) {
     return fail("firstName and lastName are required", 400)
   }
+  if ((body.isSpeaker ?? true) === false && !body.isTrainer) {
+    return fail("A person must be at least a speaker or a trainer", 400)
+  }
 
   // Generate slug if missing
   const slug = body.slug || slugify(`${body.firstName}-${body.lastName}`)
@@ -76,7 +79,8 @@ export async function POST(req: NextRequest) {
       linkedinUrl: safeUrl(body.linkedinUrl),
       websiteUrl: safeUrl(body.websiteUrl),
       twitterUrl: safeUrl(body.twitterUrl),
-      kind: body.kind === "TRAINER" ? "TRAINER" : "SPEAKER",
+      isSpeaker: body.isSpeaker ?? true,
+      isTrainer: body.isTrainer ?? false,
       isFeatured: body.isFeatured ?? false,
       isActive: body.isActive ?? true,
       displayOrder,
