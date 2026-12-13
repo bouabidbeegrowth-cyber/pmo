@@ -46,6 +46,7 @@ interface Section {
   ctaTextEn?: string | null
   ctaUrl?: string | null
   backgroundImage?: string | null
+  secondaryImage?: string | null
   isActive: boolean
   benefits?: Benefit[]
 }
@@ -136,6 +137,7 @@ export default function ContentPage() {
             ctaTextEn: "",
             ctaUrl: "",
             backgroundImage: null,
+            secondaryImage: null,
             isActive: true,
             benefits: k === "WHY_PARTICIPATE" ? [] : undefined,
           }
@@ -537,7 +539,7 @@ export default function ContentPage() {
         <TabsContent value="CHAIRMAN_MESSAGE">
           <FormCard
             title="Message du/de la Président(e)"
-            description="Message personnel avec photo, affiché sur la page d'accueil."
+            description="Section « À l'origine de PMO MASTERY » : titre, citation, signature, texte et phrase de conclusion, affichée sur la page d'accueil."
           >
             <div className="space-y-5">
               <div className="grid sm:grid-cols-2 gap-4">
@@ -545,7 +547,7 @@ export default function ContentPage() {
                   <Input
                     value={sections.CHAIRMAN_MESSAGE?.titleFr ?? ""}
                     onChange={(e) => updateSection("CHAIRMAN_MESSAGE", { titleFr: e.target.value })}
-                    placeholder="Mon message, ma vision"
+                    placeholder="À l'origine de PMO MASTERY"
                   />
                 </Field>
                 <Field label="Title (EN)">
@@ -555,14 +557,30 @@ export default function ContentPage() {
                   />
                 </Field>
               </div>
-              <Field label="Message (FR)">
+              <div className="grid sm:grid-cols-2 gap-4">
+                <Field label="Citation (FR)">
+                  <Textarea
+                    value={sections.CHAIRMAN_MESSAGE?.subtitleFr ?? ""}
+                    onChange={(e) => updateSection("CHAIRMAN_MESSAGE", { subtitleFr: e.target.value })}
+                    rows={4}
+                  />
+                </Field>
+                <Field label="Quote (EN)">
+                  <Textarea
+                    value={sections.CHAIRMAN_MESSAGE?.subtitleEn ?? ""}
+                    onChange={(e) => updateSection("CHAIRMAN_MESSAGE", { subtitleEn: e.target.value })}
+                    rows={4}
+                  />
+                </Field>
+              </div>
+              <Field label="Texte (FR) — séparer les paragraphes par une ligne vide">
                 <Textarea
                   value={sections.CHAIRMAN_MESSAGE?.descriptionFr ?? ""}
                   onChange={(e) => updateSection("CHAIRMAN_MESSAGE", { descriptionFr: e.target.value })}
                   rows={8}
                 />
               </Field>
-              <Field label="Message (EN)">
+              <Field label="Text (EN) — separate paragraphs with a blank line">
                 <Textarea
                   value={sections.CHAIRMAN_MESSAGE?.descriptionEn ?? ""}
                   onChange={(e) => updateSection("CHAIRMAN_MESSAGE", { descriptionEn: e.target.value })}
@@ -570,41 +588,35 @@ export default function ContentPage() {
                 />
               </Field>
               <div className="grid sm:grid-cols-2 gap-4">
-                <Field label="Nom (FR)">
-                  <Input
-                    value={sections.CHAIRMAN_MESSAGE?.subtitleFr ?? ""}
-                    onChange={(e) => updateSection("CHAIRMAN_MESSAGE", { subtitleFr: e.target.value })}
-                    placeholder="Yosra Torjmen"
+                <Field label="Phrase de conclusion (FR)">
+                  <Textarea
+                    value={sections.CHAIRMAN_MESSAGE?.ctaTextFr ?? ""}
+                    onChange={(e) => updateSection("CHAIRMAN_MESSAGE", { ctaTextFr: e.target.value })}
+                    rows={3}
                   />
                 </Field>
-                <Field label="Nom (EN)">
-                  <Input
-                    value={sections.CHAIRMAN_MESSAGE?.subtitleEn ?? ""}
-                    onChange={(e) => updateSection("CHAIRMAN_MESSAGE", { subtitleEn: e.target.value })}
+                <Field label="Closing sentence (EN)">
+                  <Textarea
+                    value={sections.CHAIRMAN_MESSAGE?.ctaTextEn ?? ""}
+                    onChange={(e) => updateSection("CHAIRMAN_MESSAGE", { ctaTextEn: e.target.value })}
+                    rows={3}
                   />
                 </Field>
               </div>
               <div className="grid sm:grid-cols-2 gap-4">
-                <Field label="Fonction (FR)">
-                  <Input
-                    value={sections.CHAIRMAN_MESSAGE?.ctaTextFr ?? ""}
-                    onChange={(e) => updateSection("CHAIRMAN_MESSAGE", { ctaTextFr: e.target.value })}
-                    placeholder="Managing Director, Fondatrice de PMO Mastery"
-                  />
-                </Field>
-                <Field label="Fonction (EN)">
-                  <Input
-                    value={sections.CHAIRMAN_MESSAGE?.ctaTextEn ?? ""}
-                    onChange={(e) => updateSection("CHAIRMAN_MESSAGE", { ctaTextEn: e.target.value })}
-                  />
-                </Field>
+                <ImageUploader
+                  label="Photo"
+                  value={sections.CHAIRMAN_MESSAGE?.backgroundImage}
+                  onChange={(url) => updateSection("CHAIRMAN_MESSAGE", { backgroundImage: url })}
+                  aspectRatio="portrait"
+                />
+                <ImageUploader
+                  label="Signature (image à fond transparent, optionnelle)"
+                  value={sections.CHAIRMAN_MESSAGE?.secondaryImage}
+                  onChange={(url) => updateSection("CHAIRMAN_MESSAGE", { secondaryImage: url })}
+                  aspectRatio="wide"
+                />
               </div>
-              <ImageUploader
-                label="Photo"
-                value={sections.CHAIRMAN_MESSAGE?.backgroundImage}
-                onChange={(url) => updateSection("CHAIRMAN_MESSAGE", { backgroundImage: url })}
-                aspectRatio="portrait"
-              />
               <div className="flex items-center justify-between p-3 rounded-lg border">
                 <div>
                   <Label className="text-sm">Afficher sur la page d'accueil</Label>

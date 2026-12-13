@@ -421,6 +421,7 @@ model WebsiteSection {
   ctaTextEn       String?
   ctaUrl          String?
   backgroundImage String?
+  secondaryImage  String?  // optional second image (e.g. CHAIRMAN_MESSAGE: handwritten signature)
   isActive        Boolean  @default(true)
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt

@@ -61,6 +61,7 @@ export async function POST(req: NextRequest) {
       ctaTextEn: body.ctaTextEn ?? null,
       ctaUrl: safeUrl(body.ctaUrl),
       backgroundImage: safeUrl(body.backgroundImage),
+      secondaryImage: safeUrl(body.secondaryImage),
       isActive: body.isActive ?? true,
     }
 
@@ -73,6 +74,9 @@ export async function POST(req: NextRequest) {
       // A new background image replaced the old one — remove the orphan.
       if (existing.backgroundImage && existing.backgroundImage !== payload.backgroundImage) {
         await deleteUploadedImage(existing.backgroundImage)
+      }
+      if (existing.secondaryImage && existing.secondaryImage !== payload.secondaryImage) {
+        await deleteUploadedImage(existing.secondaryImage)
       }
     } else {
       section = await db.websiteSection.create({ data: payload })

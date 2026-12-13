@@ -116,7 +116,7 @@ export async function DELETE(_req: NextRequest, { params }: { params: Promise<{ 
         organizers: { select: { logo: true, founderPhoto: true } },
         partners: { select: { logo: true } },
         popups: { select: { photo: true } },
-        websiteSections: { select: { backgroundImage: true } },
+        websiteSections: { select: { backgroundImage: true, secondaryImage: true } },
       },
     })
     if (!existing) return fail("Event not found", 404)
@@ -126,7 +126,7 @@ export async function DELETE(_req: NextRequest, { params }: { params: Promise<{ 
       ...existing.organizers.flatMap((o) => [o.logo, o.founderPhoto]),
       ...existing.partners.map((p) => p.logo),
       ...existing.popups.map((p) => p.photo),
-      ...existing.websiteSections.map((s) => s.backgroundImage),
+      ...existing.websiteSections.flatMap((s) => [s.backgroundImage, s.secondaryImage]),
     ]
 
     await db.event.delete({ where: { id } })

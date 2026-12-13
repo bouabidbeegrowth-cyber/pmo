@@ -18,6 +18,7 @@ import { renderBoldText, renderTriColorTagline } from "@/lib/text-format"
 import { HeroSection } from "@/components/public/hero-section"
 import { SpeakersHomePreview } from "@/components/public/speakers-home-preview"
 import { PassesHomePreview } from "@/components/public/passes-home-preview"
+import { OriginMessage } from "@/components/public/sections/origin-message"
 import { GalleryGrid } from "@/components/public/gallery-grid"
 import { SmartMapButton } from "@/components/public/smart-map-button"
 import { EventStructuredData } from "@/components/public/structured-data"
@@ -86,6 +87,7 @@ export default async function HomePage() {
     gallerySubtitle: ui("home.gallery.subtitle", "Revivez les temps forts en images et en vidéos"),
     galleryCta: ui("home.gallery.cta", "Voir toute la galerie"),
     countdownLabel: ui("home.countdownLabel", "Plus que"),
+    chairmanCaption: ui("home.chairman.caption", "Yosra Torjmen, fondatrice de PMO MASTERY & Empowerment Paths"),
     editionLabel: ui("home.editionLabel", "Édition"),
     venueLink: ui("home.venueLink", "Voir le lieu"),
     venueTitle: ui("event.venueTitle", "Le lieu"),
@@ -170,9 +172,10 @@ export default async function HomePage() {
 
   const chairmanTitle = pick(chairmanSection?.titleFr, chairmanSection?.titleEn, locale) ?? ""
   const chairmanDesc = pick(chairmanSection?.descriptionFr, chairmanSection?.descriptionEn, locale) ?? ""
-  const chairmanName = pick(chairmanSection?.subtitleFr, chairmanSection?.subtitleEn, locale) ?? ""
-  const chairmanRole = pick(chairmanSection?.ctaTextFr, chairmanSection?.ctaTextEn, locale) ?? ""
+  const chairmanQuote = pick(chairmanSection?.subtitleFr, chairmanSection?.subtitleEn, locale) ?? ""
+  const chairmanClosing = pick(chairmanSection?.ctaTextFr, chairmanSection?.ctaTextEn, locale) ?? ""
   const chairmanPhoto = chairmanSection?.backgroundImage ?? null
+  const chairmanSignature = chairmanSection?.secondaryImage ?? null
 
   const venueAddressQuery = [event.venue, event.address, event.city, event.country].filter(Boolean).join(", ")
   const showVenue = venueAddressQuery.length > 0
@@ -223,46 +226,15 @@ export default async function HomePage() {
 
       {/* ===================== CHAIRMAN MESSAGE ===================== */}
       {chairmanSection?.isActive !== false && chairmanDesc && (
-        <section className="py-20 sm:py-28 bg-pmo-navy relative overflow-hidden">
-          <div className="absolute inset-0 bg-grid opacity-20" />
-          <div className="absolute -top-32 -left-24 w-96 h-96 rounded-full bg-pmo-blue/20 blur-3xl" />
-          <div className="absolute bottom-0 right-1/4 w-96 h-96 rounded-full bg-pmo-pink/10 blur-3xl" />
-
-          <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid lg:grid-cols-[340px_1fr] gap-10 lg:gap-16 items-center">
-              {chairmanPhoto && (
-                <div className="relative rounded-3xl overflow-hidden shadow-premium-lg aspect-[3/4] mx-auto w-full max-w-[340px]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={chairmanPhoto} alt={chairmanName} className="w-full h-full object-cover" />
-                </div>
-              )}
-
-              <div>
-                {chairmanTitle && (
-                  <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mb-6 text-balance">
-                    {chairmanTitle}
-                  </h2>
-                )}
-                <div className="text-white/75 text-[15px] sm:text-base leading-[1.8] mb-8 text-pretty">
-                  {chairmanDesc.split("\n").filter((p) => p.trim().length > 0).map((paragraph, i) => (
-                    <p key={i} className="mb-4">{renderBoldText(paragraph)}</p>
-                  ))}
-                </div>
-
-                {(chairmanName || chairmanRole) && (
-                  <div className="rounded-2xl border border-white/15 bg-white/5 px-6 py-5">
-                    {chairmanName && (
-                      <div className="font-display text-lg font-bold text-white">{chairmanName}</div>
-                    )}
-                    {chairmanRole && (
-                      <div className="text-sm text-white/60 mt-1">{chairmanRole}</div>
-                    )}
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
-        </section>
+        <OriginMessage
+          title={chairmanTitle}
+          quote={chairmanQuote}
+          body={chairmanDesc}
+          closing={chairmanClosing}
+          photo={chairmanPhoto}
+          signature={chairmanSignature}
+          caption={t.chairmanCaption}
+        />
       )}
 
       {/* ====================== EDITION INTRO ====================== */}
