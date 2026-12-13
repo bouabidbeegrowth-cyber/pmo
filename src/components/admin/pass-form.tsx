@@ -49,6 +49,21 @@ interface PassForm {
   isFeatured: boolean
   isActive: boolean
   displayOrder: number
+  eyebrowFr?: string | null
+  eyebrowEn?: string | null
+  priceUnitFr?: string | null
+  priceUnitEn?: string | null
+  badgeFr?: string | null
+  badgeEn?: string | null
+  promoLabelFr?: string | null
+  promoLabelEn?: string | null
+  promoPrice?: number | null
+  priceTiers?: string | null
+  compareAtPrice?: number | null
+  compareAtLabelFr?: string | null
+  compareAtLabelEn?: string | null
+  savingsNoteFr?: string | null
+  savingsNoteEn?: string | null
 }
 
 export function PassForm({ initial, initialCategory }: { initial?: PassForm; initialCategory?: string }) {
@@ -256,6 +271,133 @@ export function PassForm({ initial, initialCategory }: { initial?: PassForm; ini
                   </>
                 )}
               </div>
+            </div>
+          </FormCard>
+
+          <FormCard
+            title="Affichage de la carte (optionnel)"
+            description="Chaque élément n'apparaît sur la carte publique que s'il est rempli."
+          >
+            <div className="grid sm:grid-cols-2 gap-4">
+              <Field label="Sur-titre (FR)">
+                <Input
+                  value={data.eyebrowFr ?? ""}
+                  onChange={(e) => update("eyebrowFr", e.target.value)}
+                  placeholder="JOUR 1 · 25 MARS"
+                />
+              </Field>
+              <Field label="Sur-titre (EN)">
+                <Input
+                  value={data.eyebrowEn ?? ""}
+                  onChange={(e) => update("eyebrowEn", e.target.value)}
+                  placeholder="DAY 1 · MARCH 25"
+                />
+              </Field>
+              <Field label="Unité du prix (FR)">
+                <Input
+                  value={data.priceUnitFr ?? ""}
+                  onChange={(e) => update("priceUnitFr", e.target.value)}
+                  placeholder="par masterclass"
+                />
+              </Field>
+              <Field label="Unité du prix (EN)">
+                <Input
+                  value={data.priceUnitEn ?? ""}
+                  onChange={(e) => update("priceUnitEn", e.target.value)}
+                  placeholder="per masterclass"
+                />
+              </Field>
+              <Field label="Badge (FR)">
+                <Input
+                  value={data.badgeFr ?? ""}
+                  onChange={(e) => update("badgeFr", e.target.value)}
+                  placeholder="Meilleure offre"
+                />
+              </Field>
+              <Field label="Badge (EN)">
+                <Input
+                  value={data.badgeEn ?? ""}
+                  onChange={(e) => update("badgeEn", e.target.value)}
+                  placeholder="Best offer"
+                />
+              </Field>
+              <Field label="Libellé promo (FR)">
+                <Input
+                  value={data.promoLabelFr ?? ""}
+                  onChange={(e) => update("promoLabelFr", e.target.value)}
+                  placeholder="Les 20 premiers Duo"
+                />
+              </Field>
+              <Field label="Libellé promo (EN)">
+                <Input
+                  value={data.promoLabelEn ?? ""}
+                  onChange={(e) => update("promoLabelEn", e.target.value)}
+                  placeholder="First 20 Duo packs"
+                />
+              </Field>
+              <Field label="Prix promo HT">
+                <Input
+                  type="number"
+                  step="0.01"
+                  min="0"
+                  value={data.promoPrice ?? ""}
+                  onChange={(e) => update("promoPrice", e.target.value ? parseFloat(e.target.value) : null)}
+                  placeholder="1100"
+                />
+              </Field>
+              <div />
+              <Field label="Prix barré HT">
+                <Input
+                  type="number"
+                  step="0.01"
+                  min="0"
+                  value={data.compareAtPrice ?? ""}
+                  onChange={(e) => update("compareAtPrice", e.target.value ? parseFloat(e.target.value) : null)}
+                  placeholder="1298"
+                />
+              </Field>
+              <div />
+              <Field label="Libellé prix barré (FR)">
+                <Input
+                  value={data.compareAtLabelFr ?? ""}
+                  onChange={(e) => update("compareAtLabelFr", e.target.value)}
+                  placeholder="Achat séparé"
+                />
+              </Field>
+              <Field label="Libellé prix barré (EN)">
+                <Input
+                  value={data.compareAtLabelEn ?? ""}
+                  onChange={(e) => update("compareAtLabelEn", e.target.value)}
+                  placeholder="Bought separately"
+                />
+              </Field>
+              <Field label="Note d'économie (FR)">
+                <Input
+                  value={data.savingsNoteFr ?? ""}
+                  onChange={(e) => update("savingsNoteFr", e.target.value)}
+                  placeholder="Jusqu'à 198 DT d'économie"
+                />
+              </Field>
+              <Field label="Note d'économie (EN)">
+                <Input
+                  value={data.savingsNoteEn ?? ""}
+                  onChange={(e) => update("savingsNoteEn", e.target.value)}
+                  placeholder="Save up to 198 DT"
+                />
+              </Field>
+            </div>
+            <div className="mt-4">
+              <Field
+                label="Paliers de prix"
+                hint="Un palier par ligne : Libellé FR|Label EN|prix — ex. Early bird|Early bird|1150"
+              >
+                <Textarea
+                  value={data.priceTiers ?? ""}
+                  onChange={(e) => update("priceTiers", e.target.value)}
+                  rows={3}
+                  placeholder={"Early bird|Early bird|1150\nPrix normal|Regular price|1200"}
+                />
+              </Field>
             </div>
           </FormCard>
         </div>

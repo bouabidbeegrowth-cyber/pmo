@@ -53,7 +53,6 @@ export function PassesSection({ passes, locale, title, subtitle, ctaLabel }: Pro
             const features = parseFeatures(
               locale === "en" ? pass.featuresEn ?? pass.featuresFr : pass.featuresFr,
             )
-            const priceTtc = pass.price + pass.price * pass.vatRate
 
             return (
               <div
@@ -88,9 +87,6 @@ export function PassesSection({ passes, locale, title, subtitle, ctaLabel }: Pro
                     <span className={cn("text-xs", pass.isFeatured ? "text-muted-foreground" : "text-white/50")}>
                       HT
                     </span>
-                  </div>
-                  <div className={cn("text-xs mt-1", pass.isFeatured ? "text-muted-foreground" : "text-white/50")}>
-                    {Math.round(pass.vatRate * 100)}% TVA · TTC : {formatPrice(priceTtc, pass.currency, locale)}
                   </div>
                 </div>
 

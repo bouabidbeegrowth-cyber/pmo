@@ -1,6 +1,7 @@
 import { NextRequest } from "next/server"
 import { db } from "@/lib/db"
 import { requireAdmin, ok, fail, safeUrl } from "@/lib/api"
+import { passExtras } from "@/lib/pass-display"
 import { deleteUploadedImage } from "@/lib/uploads"
 import { Prisma } from "@prisma/client"
 
@@ -59,6 +60,7 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
       isFeatured: body.isFeatured !== undefined ? body.isFeatured : existing.isFeatured,
       isActive: body.isActive !== undefined ? body.isActive : existing.isActive,
       displayOrder: typeof body.displayOrder === "number" ? body.displayOrder : undefined,
+      ...passExtras(body, true),
     }
     const pass = await db.pass.update({ where: { id }, data })
 

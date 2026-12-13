@@ -329,6 +329,24 @@ model Pass {
   isFeatured      Boolean  @default(false)
   isActive        Boolean  @default(true)
   displayOrder    Int      @default(0)
+
+  // Optional card display fields — each is only shown on the public card when filled
+  eyebrowFr        String?  // e.g. "JOUR 1 · 25 MARS"
+  eyebrowEn        String?
+  priceUnitFr      String?  // e.g. "par masterclass"
+  priceUnitEn      String?
+  badgeFr          String?  // e.g. "Meilleure offre"
+  badgeEn          String?
+  promoLabelFr     String?  // e.g. "Les 20 premiers Duo"
+  promoLabelEn     String?
+  promoPrice       Float?
+  priceTiers       String?  // one tier per line: "Libellé FR|Label EN|prix"
+  compareAtPrice   Float?   // shown struck through
+  compareAtLabelFr String?
+  compareAtLabelEn String?
+  savingsNoteFr    String?
+  savingsNoteEn    String?
+
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
 

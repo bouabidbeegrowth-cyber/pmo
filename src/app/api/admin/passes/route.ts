@@ -1,6 +1,7 @@
 import { NextRequest } from "next/server"
 import { db } from "@/lib/db"
 import { requireAdmin, ok, fail, safeUrl } from "@/lib/api"
+import { passExtras } from "@/lib/pass-display"
 import { Prisma } from "@prisma/client"
 
 export const dynamic = "force-dynamic"
@@ -77,6 +78,7 @@ export async function POST(req: NextRequest) {
       isFeatured: body.isFeatured ?? false,
       isActive: body.isActive ?? true,
       displayOrder,
+      ...passExtras(body),
     }
     const pass = await db.pass.create({ data })
     return ok(pass, 201)

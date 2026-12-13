@@ -145,11 +145,12 @@ export default async function HomePage() {
   }
 
   const passLabels = {
-    recommended: ui("passes.recommended", "Recommandé"),
     priceHt: ui("passes.detail.priceHt", "HT"),
-    vat: ui("passes.detail.vat", "TVA"),
-    ttc: ui("passes.detail.ttc", "TTC"),
     viewDetails: ui("common.cta.viewDetails", "Voir les détails"),
+    register: ui("common.cta.register", "S'inscrire"),
+    registrationSoon: ui("passes.detail.registrationSoon", "Inscriptions bientôt ouvertes"),
+    minQty: ui("passes.detail.minQty", "Quantité minimum"),
+    perPerson: ui("passes.detail.perPerson", "/ personne"),
   }
 
   const heroSection = event.websiteSections.find((s) => s.sectionKey === "HERO")

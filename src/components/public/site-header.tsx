@@ -24,10 +24,8 @@ interface NavLabels {
   home: string
   event: string
   eventProgramme: string
-  passEvenement: string
-  passFormation: string
-  passDuo: string
-  passEtudiant: string
+  /** One entry per active pass, in display order — links to its card on /passes. */
+  passLinks: { slug: string; label: string }[]
   speakers: string
   orgPartners: string
   organizers: string
@@ -56,10 +54,7 @@ function buildNav(t: NavLabels) {
       href: "/evenement",
       children: [
         { href: "/programme", label: t.eventProgramme },
-        { href: "/passes#evenement", label: t.passEvenement },
-        { href: "/passes#formation", label: t.passFormation },
-        { href: "/passes#duo", label: t.passDuo },
-        { href: "/passes#etudiant", label: t.passEtudiant },
+        ...t.passLinks.map((p) => ({ href: `/passes#pass-${p.slug}`, label: p.label })),
       ],
     },
     { href: "/intervenants", label: t.speakers },

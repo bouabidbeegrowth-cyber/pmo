@@ -2283,6 +2283,97 @@ async function main() {
     },
   })
   console.log("  ✓ 8 passes")
+  // ---- 2027 passes (client flyer) ----
+  await db.pass.create({
+    data: {
+      id: "pass2027-masterclass",
+      eventId: "cmtve4rp700047v8g9iv0snfz",
+      slug: "masterclass",
+      category: "FORMATION",
+      nameFr: "Masterclass",
+      nameEn: "Masterclass",
+      eyebrowFr: "JOUR 1 · 25 MARS",
+      eyebrowEn: "DAY 1 · MARCH 25",
+      price: 399,
+      currency: "TND",
+      vatRate: 0.19,
+      priceUnitFr: "par masterclass",
+      priceUnitEn: "per masterclass",
+      featuresFr: "3h avec un expert dédié\n20 places maximum par salle\nPlusieurs thématiques au choix",
+      featuresEn: "3 hours with a dedicated expert\nMaximum 20 seats per room\nSeveral topics to choose from",
+      paymentUrl: null,
+      minQuantity: 1,
+      isFeatured: false,
+      isActive: true,
+      displayOrder: 1,
+    },
+  })
+  await db.pass.create({
+    data: {
+      id: "pass2027-pack-duo",
+      eventId: "cmtve4rp700047v8g9iv0snfz",
+      slug: "pack-duo",
+      category: "DUO",
+      nameFr: "Pack Duo",
+      nameEn: "Duo Pack",
+      descriptionFr: "Conférence + 2 masterclasses",
+      descriptionEn: "Conference + 2 masterclasses",
+      badgeFr: "Meilleure offre",
+      badgeEn: "Best offer",
+      // Regular price; the promo price below is what the card highlights.
+      price: 1200,
+      currency: "TND",
+      vatRate: 0.19,
+      promoLabelFr: "Les 20 premiers Duo",
+      promoLabelEn: "The first 20 Duo packs",
+      promoPrice: 1100,
+      priceTiers: "Early bird|Early bird|1150\nPrix normal|Regular price|1200",
+      compareAtLabelFr: "Achat séparé",
+      compareAtLabelEn: "Bought separately",
+      compareAtPrice: 1298,
+      featuresFr: "Pass conférence (Jour 2)\n2 masterclasses au choix (Jour 1)\nPriorité de choix des masterclasses",
+      featuresEn: "Conference pass (Day 2)\n2 masterclasses of your choice (Day 1)\nPriority when choosing masterclasses",
+      savingsNoteFr: "Jusqu'à 198 DT d'économie",
+      savingsNoteEn: "Save up to 198 DT",
+      paymentUrl: null,
+      minQuantity: 1,
+      isFeatured: true,
+      isActive: true,
+      displayOrder: 2,
+    },
+  })
+  await db.pass.create({
+    data: {
+      id: "pass2027-conference",
+      eventId: "cmtve4rp700047v8g9iv0snfz",
+      slug: "pass-conference",
+      category: "EVENEMENT",
+      nameFr: "Pass conférence",
+      nameEn: "Conference Pass",
+      eyebrowFr: "JOUR 2 · 26 MARS",
+      eyebrowEn: "DAY 2 · MARCH 26",
+      descriptionFr: "Accès complet aux panels et sessions thématiques",
+      descriptionEn: "Full access to the panels and thematic sessions",
+      price: 500,
+      currency: "TND",
+      vatRate: 0.19,
+      priceUnitFr: "par personne",
+      priceUnitEn: "per person",
+      featuresFr: "Keynotes et panels\nNetworking\nDéjeuner et pauses",
+      featuresEn: "Keynotes and panels\nNetworking\nLunch and breaks",
+      paymentUrl: null,
+      minQuantity: 1,
+      isFeatured: false,
+      isActive: true,
+      displayOrder: 3,
+    },
+  })
+  // Only the three passes above are offered for 2027 — keep the older ones in the DB but hidden.
+  await db.pass.updateMany({
+    where: { eventId: "cmtve4rp700047v8g9iv0snfz", slug: { notIn: ["masterclass", "pack-duo", "pass-conference"] } },
+    data: { isActive: false },
+  })
+  console.log("  ✓ 3 active 2027 passes (older 2027 passes deactivated)")
 
   await db.organizer.create({
     data: {
@@ -2944,8 +3035,6 @@ const UI_TEXT: { key: string; category: string; valueFr: string; valueEn?: strin
   { key: "passes.detail.priceLabel", category: "passes", valueFr: "Tarif", valueEn: "Price" },
   { key: "passes.detail.recommendedBadge", category: "passes", valueFr: "Formule recommandée", valueEn: "Recommended package" },
   { key: "passes.detail.registrationSoon", category: "passes", valueFr: "Inscriptions bientôt ouvertes", valueEn: "Registration opening soon" },
-  { key: "passes.detail.ttc", category: "passes", valueFr: "TTC", valueEn: "inc. VAT" },
-  { key: "passes.detail.vat", category: "passes", valueFr: "TVA", valueEn: "VAT" },
   { key: "passes.duo.eyebrow", category: "passes", valueFr: "Billet", valueEn: "Ticket" },
   { key: "passes.duo.subtitle", category: "passes", valueFr: "La formule complète : Événement + 1 jour de Formation. Le meilleur rapport qualité-prix.", valueEn: "The complete package: Event + 1 Training day. Best value for money." },
   { key: "passes.duo.title", category: "passes", valueFr: "Pass Duo", valueEn: "Duo Pass" },
@@ -2957,7 +3046,6 @@ const UI_TEXT: { key: string; category: string; valueFr: string; valueEn?: strin
   { key: "passes.formation.title", category: "passes", valueFr: "Pass Formation", valueEn: "Training Pass" },
   { key: "passes.hero.eyebrow", category: "passes", valueFr: "Tarifs", valueEn: "Pricing" },
   { key: "passes.hero.title", category: "passes", valueFr: "Passes & tarifs", valueEn: "Passes & pricing" },
-  { key: "passes.recommended", category: "passes", valueFr: "Recommandé", valueEn: "Recommended" },
   { key: "programme.dayLabel", category: "programme", valueFr: "Jour", valueEn: "Day" },
   { key: "programme.emptyState.subtitle", category: "programme", valueFr: "Le programme sera bientôt publié.", valueEn: "The programme will be published soon." },
   { key: "programme.hero.subtitle", category: "programme", valueFr: "2 jours intensifs d'échanges, d'apprentissage et de networking au cœur des meilleures pratiques PMO.", valueEn: "2 intensive days of exchange, learning and networking at the heart of best PMO practices." },
