@@ -59,6 +59,9 @@ interface EventData {
   longitude?: number | null
   mapUrl?: string | null
   venueImage?: string | null
+  statDays?: number | null
+  statSessions?: number | null
+  statSpeakers?: number | null
   heroImageDesktop?: string | null
   heroImageMobile?: string | null
   heroLogo?: string | null
@@ -114,6 +117,9 @@ function blankTemplate(): EventData {
     longitude: null,
     mapUrl: "",
     venueImage: "",
+    statDays: null,
+    statSessions: null,
+    statSpeakers: null,
     heroImageDesktop: "",
     heroImageMobile: "",
     heroLogo: "",
@@ -394,6 +400,41 @@ export default function EventAdminPage() {
                   value={data?.descriptionEn ?? ""}
                   onChange={(e) => update("descriptionEn", e.target.value)}
                   rows={4}
+                />
+              </Field>
+            </div>
+          </FormCard>
+
+          <FormCard
+            title="Chiffres affichés"
+            description="Nombres affichés sur le site (page Programme, page Intervenants, accueil). Laisser vide = calcul automatique."
+          >
+            <div className="grid sm:grid-cols-3 gap-5">
+              <Field label="Jours" hint="laisser vide = calcul automatique">
+                <Input
+                  type="number"
+                  min={0}
+                  value={data?.statDays ?? ""}
+                  onChange={(e) => update("statDays", e.target.value ? parseInt(e.target.value, 10) : null)}
+                  placeholder="Auto"
+                />
+              </Field>
+              <Field label="Sessions" hint="laisser vide = calcul automatique">
+                <Input
+                  type="number"
+                  min={0}
+                  value={data?.statSessions ?? ""}
+                  onChange={(e) => update("statSessions", e.target.value ? parseInt(e.target.value, 10) : null)}
+                  placeholder="Auto"
+                />
+              </Field>
+              <Field label="Intervenants" hint="laisser vide = calcul automatique">
+                <Input
+                  type="number"
+                  min={0}
+                  value={data?.statSpeakers ?? ""}
+                  onChange={(e) => update("statSpeakers", e.target.value ? parseInt(e.target.value, 10) : null)}
+                  placeholder="Auto"
                 />
               </Field>
             </div>

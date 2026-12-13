@@ -436,7 +436,7 @@ export default async function HomePage() {
                 href="/intervenants"
                 className="inline-flex items-center gap-2 rounded-xl border-2 border-primary/20 hover:border-primary hover:bg-primary/5 px-6 py-3 font-semibold text-primary transition-all"
               >
-                {t.speakersCta} ({event.speakers.length})
+                {t.speakersCta} ({event.statSpeakers ?? event.speakers.length})
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>

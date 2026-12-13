@@ -57,9 +57,16 @@ export default async function ProgrammePage() {
     subtitle: ui("programme.hero.subtitle", "2 jours intensifs d'échanges, d'apprentissage et de networking au cœur des meilleures pratiques PMO."),
     dayLabel: ui("programme.dayLabel", "Jour"),
     registerCta: ui("common.cta.register", "S'inscrire"),
-    statDays: ui("programme.stat.daysStatic", "2 jours"),
-    statSessions: ui("programme.stat.sessionsStatic", "4 sessions de formations"),
-    statSpeakers: ui("programme.stat.speakersStatic", "25 speakers"),
+    // Admin-set figures (Event.stat*) replace the default texts when present.
+    statDays: event.statDays != null
+      ? `${event.statDays} ${ui("programme.stat.days", "jours")}`
+      : ui("programme.stat.daysStatic", "2 jours"),
+    statSessions: event.statSessions != null
+      ? `${event.statSessions} ${ui("programme.stat.sessions", "sessions")}`
+      : ui("programme.stat.sessionsStatic", "4 sessions de formations"),
+    statSpeakers: event.statSpeakers != null
+      ? `${event.statSpeakers} ${ui("programme.stat.speakers", "intervenants")}`
+      : ui("programme.stat.speakersStatic", "25 speakers"),
   }
 
   const sessionTypeLabels = Object.fromEntries(

@@ -63,7 +63,7 @@ export default async function IntervenantsPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-6 text-sm">
           <div className="flex items-center gap-2">
             <Users className="w-4 h-4 text-pmo-violet" />
-            <span className="font-medium">{speakers.length} {t.statSpeakers}</span>
+            <span className="font-medium">{event?.statSpeakers ?? speakers.length} {t.statSpeakers}</span>
           </div>
         </div>
       </section>

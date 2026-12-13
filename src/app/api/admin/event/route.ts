@@ -1,6 +1,7 @@
 import { NextRequest } from "next/server"
 import { db } from "@/lib/db"
 import { requireAdmin, ok, fail, safeUrl } from "@/lib/api"
+import { toStat } from "@/lib/event-stats"
 import { Prisma } from "@prisma/client"
 
 export const dynamic = "force-dynamic"
@@ -83,6 +84,9 @@ export async function POST(req: NextRequest) {
       longitude: typeof body.longitude === "number" ? body.longitude : null,
       mapUrl: safeUrl(body.mapUrl),
       venueImage: safeUrl(body.venueImage),
+      statDays: toStat(body.statDays),
+      statSessions: toStat(body.statSessions),
+      statSpeakers: toStat(body.statSpeakers),
       heroImageDesktop: safeUrl(body.heroImageDesktop),
       heroImageMobile: safeUrl(body.heroImageMobile),
       heroLogo: safeUrl(body.heroLogo),

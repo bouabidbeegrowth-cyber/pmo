@@ -1,6 +1,7 @@
 import { NextRequest } from "next/server"
 import { db } from "@/lib/db"
 import { requireAdmin, ok, fail, safeUrl } from "@/lib/api"
+import { toStat } from "@/lib/event-stats"
 import { deleteUploadedImage } from "@/lib/uploads"
 import { extractCoordsFromMapsUrl } from "@/lib/maps"
 import { Prisma } from "@prisma/client"
@@ -64,6 +65,9 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
       longitude,
       mapUrl: newMapUrl,
       venueImage: safeUrl(body.venueImage),
+      statDays: toStat(body.statDays),
+      statSessions: toStat(body.statSessions),
+      statSpeakers: toStat(body.statSpeakers),
       heroImageDesktop: safeUrl(body.heroImageDesktop),
       heroImageMobile: safeUrl(body.heroImageMobile),
       heroLogo: safeUrl(body.heroLogo),

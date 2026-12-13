@@ -58,6 +58,11 @@ model Event {
   mapUrl              String?
   venueImage          String? // photo of the venue, shown in the "Le lieu" section
 
+  // Displayed figures — when set they replace the automatic counts (null = automatic)
+  statDays            Int?
+  statSessions        Int?
+  statSpeakers        Int?
+
   heroImageDesktop    String?
   heroImageMobile     String?
   heroLogo            String?
