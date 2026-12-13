@@ -3139,6 +3139,7 @@ const UI_TEXT: { key: string; category: string; valueFr: string; valueEn?: strin
   { key: "home.aboutCta", category: "home", valueFr: "En savoir plus", valueEn: "Learn more" },
   { key: "home.chairman.caption", category: "home", valueFr: "Yosra Torjmen, fondatrice de PMO MASTERY & Empowerment Paths", valueEn: "Yosra Torjmen, founder of PMO MASTERY & Empowerment Paths" },
   { key: "home.conversations.eyebrow", category: "home", valueFr: "Les Grandes Conversations", valueEn: "The Big Conversations" },
+  { key: "home.conversations.footnote", category: "home", valueFr: "Le détail des sessions sera dévoilé progressivement.", valueEn: "Session details will be unveiled progressively." },
   { key: "home.conversations.heading", category: "home", valueFr: "Quatre axes qui structureront l'édition 2027", valueEn: "Four themes that will shape PMO Mastery 2027" },
   { key: "home.editionIntro.label", category: "home", valueFr: "Une deuxième édition", valueEn: "A second edition" },
   { key: "home.editionIntro.rest", category: "home", valueFr: " pensée comme un forum stratégique international : réunir les décideurs, les experts et les praticiens qui font du PMO un moteur de performance durable.", valueEn: " designed as an international strategic forum: bringing together decision-makers, experts and practitioners who turn the PMO into an engine of sustainable performance." },

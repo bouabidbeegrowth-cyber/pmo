@@ -97,6 +97,7 @@ export default async function HomePage() {
     statPasses: ui("home.stat.passes", "Pass disponibles"),
     statPartners: ui("home.stat.partners", "Partenaires"),
     conversationsEyebrow: ui("home.conversations.eyebrow", "Les Grandes Conversations"),
+    conversationsFootnote: ui("home.conversations.footnote", "Le détail des sessions sera dévoilé progressivement."),
     conversationsHeading: ui("home.conversations.heading", "Quatre axes qui structureront l'édition 2027"),
     editionIntroLabel: ui("home.editionIntro.label", "Une deuxième édition"),
     editionIntroRest: ui("home.editionIntro.rest", " pensée comme un forum stratégique international : réunir les décideurs, les experts et les praticiens qui font du PMO un moteur de performance durable."),
@@ -281,7 +282,7 @@ export default async function HomePage() {
       <section className="py-20 sm:py-28 bg-pmo-light-bg">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-14">
-            <p className="text-[#0066ff] font-semibold text-xs sm:text-sm uppercase tracking-[0.15em] mb-4">
+            <p className="text-[#e5005a] font-semibold text-xs sm:text-sm uppercase tracking-[0.15em] mb-5">
               {t.conversationsEyebrow}
             </p>
             <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight text-balance">
@@ -295,13 +296,14 @@ export default async function HomePage() {
                 key={item.num}
                 className="bg-white rounded-2xl p-7 sm:p-8 shadow-premium hover:shadow-premium-lg transition-shadow duration-300 h-full flex flex-col"
               >
-                <span className="text-muted-foreground text-sm font-medium">{item.num}</span>
-                <div className="hero-divider my-4" style={{ width: "36px" }} />
+                <span className="font-display text-5xl sm:text-6xl font-extrabold leading-none w-fit text-gradient-violet mb-5">{item.num}</span>
                 <h3 className="font-display text-lg sm:text-xl font-bold mb-3">{item.title}</h3>
                 <p className="text-sm text-muted-foreground leading-[1.65] flex-1">{item.description}</p>
               </div>
             ))}
           </div>
+
+          <p className="mt-8 text-sm italic text-muted-foreground">{t.conversationsFootnote}</p>
         </div>
       </section>
 
