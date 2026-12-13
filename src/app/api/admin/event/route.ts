@@ -82,6 +82,7 @@ export async function POST(req: NextRequest) {
       latitude: typeof body.latitude === "number" ? body.latitude : null,
       longitude: typeof body.longitude === "number" ? body.longitude : null,
       mapUrl: safeUrl(body.mapUrl),
+      venueImage: safeUrl(body.venueImage),
       heroImageDesktop: safeUrl(body.heroImageDesktop),
       heroImageMobile: safeUrl(body.heroImageMobile),
       heroLogo: safeUrl(body.heroLogo),

@@ -58,6 +58,7 @@ interface EventData {
   latitude?: number | null
   longitude?: number | null
   mapUrl?: string | null
+  venueImage?: string | null
   heroImageDesktop?: string | null
   heroImageMobile?: string | null
   heroLogo?: string | null
@@ -112,6 +113,7 @@ function blankTemplate(): EventData {
     latitude: null,
     longitude: null,
     mapUrl: "",
+    venueImage: "",
     heroImageDesktop: "",
     heroImageMobile: "",
     heroLogo: "",
@@ -555,7 +557,7 @@ export default function EventAdminPage() {
         {/* Media */}
         <TabsContent value="media">
           <FormCard title="Médias" description="Images hero, logo et image Open Graph.">
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-5">
               <ImageUploader
                 label="Logo"
                 value={data?.heroLogo}
@@ -579,6 +581,12 @@ export default function EventAdminPage() {
                 value={data?.ogImage}
                 onChange={(url) => update("ogImage", url)}
                 aspectRatio="wide"
+              />
+              <ImageUploader
+                label="Photo du lieu"
+                value={data?.venueImage}
+                onChange={(url) => update("venueImage", url)}
+                aspectRatio="square"
               />
             </div>
           </FormCard>

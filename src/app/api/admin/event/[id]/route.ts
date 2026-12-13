@@ -63,6 +63,7 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
       latitude,
       longitude,
       mapUrl: newMapUrl,
+      venueImage: safeUrl(body.venueImage),
       heroImageDesktop: safeUrl(body.heroImageDesktop),
       heroImageMobile: safeUrl(body.heroImageMobile),
       heroLogo: safeUrl(body.heroLogo),
@@ -137,6 +138,7 @@ export async function DELETE(_req: NextRequest, { params }: { params: Promise<{ 
         existing.heroImageMobile,
         existing.heroLogo,
         existing.ogImage,
+        existing.venueImage,
         ...childImages,
       ].map((url) => deleteUploadedImage(url)),
     )

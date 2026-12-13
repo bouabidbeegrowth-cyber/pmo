@@ -24,6 +24,7 @@ import {
 import type { Metadata } from "next"
 import { getLocale, getActiveEvent, getUiText, pick } from "@/lib/site-data"
 import { buildPageMetadata } from "@/lib/seo"
+import { venueAddressLines } from "@/lib/venue"
 import { renderBoldText, renderTriColorTagline } from "@/lib/text-format"
 import { PageHero } from "@/components/public/page-hero"
 import { Countdown } from "@/components/public/countdown"
@@ -108,6 +109,7 @@ export default async function EvenementPage() {
     : venueAddressQuery
   const venueMapZoom = event.latitude != null && event.longitude != null ? "&z=16" : ""
   const showVenue = venueAddressQuery.length > 0
+  const venueLines = venueAddressLines(event)
 
   const whySection = event.websiteSections.find((s) => s.sectionKey === "WHY_PARTICIPATE")
   const aboutSection = event.websiteSections.find((s) => s.sectionKey === "ABOUT")
@@ -153,7 +155,7 @@ export default async function EvenementPage() {
                 { icon: Calendar, label: t.dateLabel, value: eventDateStr },
                 { icon: Clock, label: t.timeLabel, value: event.startTime && event.endTime ? `${event.startTime} – ${event.endTime}` : (event.startTime ?? "—") },
                 { icon: Building2, label: t.venueAddress, value: event.venue ?? "—" },
-                { icon: MapPin, label: t.cityLabel, value: [event.city, event.country].filter(Boolean).join(", ") || "—" },
+                { icon: MapPin, label: t.cityLabel, value: venueAddressLines({ ...event, address: null }).locality || "—" },
               ].map((item, i) => (
                 <div key={i} className="rounded-2xl border border-border bg-card p-4 flex items-start gap-3">
                   <div className="w-10 h-10 rounded-xl bg-pmo-violet/10 flex items-center justify-center shrink-0">
@@ -314,12 +316,10 @@ export default async function EvenementPage() {
                   {t.venueTitle}
                 </div>
                 <h2 className="font-display text-3xl sm:text-4xl font-bold mb-4">{venueLabel}</h2>
-                {event.address && (
-                  <p className="text-white/70 text-lg leading-relaxed mb-2">{event.address}</p>
+                {venueLines.street && (
+                  <p className="text-white/70 text-lg leading-relaxed mb-2">{venueLines.street}</p>
                 )}
-                <p className="text-white/60">
-                  {[event.city, event.country].filter(Boolean).join(", ")}
-                </p>
+                {venueLines.locality && <p className="text-white/60">{venueLines.locality}</p>}
 
                 <SmartMapButton
                   label={t.venueMap}

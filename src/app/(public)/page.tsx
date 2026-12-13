@@ -12,6 +12,7 @@ import {
 import type { Metadata } from "next"
 import { getLocale, getActiveEvent, getHomepageGallery, getUiText, pick } from "@/lib/site-data"
 import { buildPageMetadata } from "@/lib/seo"
+import { venueAddressLines, venueAddressLine } from "@/lib/venue"
 import { renderBoldText, renderAccentText, renderTriColorTagline } from "@/lib/text-format"
 import { HeroSection } from "@/components/public/hero-section"
 import { SpeakersHomePreview } from "@/components/public/speakers-home-preview"
@@ -190,6 +191,7 @@ export default async function HomePage() {
 
   const venueAddressQuery = [event.venue, event.address, event.city, event.country].filter(Boolean).join(", ")
   const showVenue = venueAddressQuery.length > 0
+  const venueLines = venueAddressLines(event)
   const venueLabel = event.venue || event.city || "Venue"
   const venueMapQuery = event.latitude != null && event.longitude != null
     ? `${event.latitude},${event.longitude}(${venueLabel})`
@@ -390,9 +392,9 @@ export default async function HomePage() {
                         <MapPin className="w-5 h-5 text-pmo-gold shrink-0 mt-0.5" />
                         <div>
                           <div className="text-sm font-medium">{event.venue ?? event.city ?? ""}</div>
-                          {(event.address || event.city) && (
+                          {venueAddressLine(event) && (
                             <div className="text-xs text-white/60">
-                              {[event.address, event.city, event.country].filter(Boolean).join(", ")}
+                              {venueAddressLine(event)}
                             </div>
                           )}
                         </div>
@@ -582,37 +584,53 @@ export default async function HomePage() {
           <div className="absolute inset-0 bg-grid opacity-20" />
           <div className="absolute -top-32 right-1/4 w-96 h-96 rounded-full bg-pmo-violet/20 blur-3xl" />
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid lg:grid-cols-2 gap-10 items-center">
-              <div>
-                <div className="inline-flex items-center gap-2 rounded-full bg-white/5 border border-white/10 px-4 py-1.5 text-xs uppercase tracking-widest text-pmo-gold mb-4">
-                  <MapPin className="w-3.5 h-3.5" />
-                  {t.venueTitle}
-                </div>
-                <h2 className="font-display text-3xl sm:text-4xl font-bold mb-4">{venueLabel}</h2>
-                {event.address && (
-                  <p className="text-white/70 text-lg leading-relaxed mb-2">{event.address}</p>
-                )}
-                <p className="text-white/60">
-                  {[event.city, event.country].filter(Boolean).join(", ")}
-                </p>
-
-                <SmartMapButton
-                  label={t.venueMap}
-                  googleMapsUrl={event.mapUrl}
-                  latitude={event.latitude}
-                  longitude={event.longitude}
-                  addressQuery={venueAddressQuery}
-                  className="mt-6 inline-flex items-center gap-2 rounded-xl bg-pmo-gold-gradient text-white px-6 py-3 font-semibold shadow-premium hover:scale-[1.02] transition-transform"
-                />
+            <div>
+              <div className="inline-flex items-center gap-2 rounded-full bg-white/5 border border-white/10 px-4 py-1.5 text-xs uppercase tracking-widest text-pmo-gold mb-4">
+                <MapPin className="w-3.5 h-3.5" />
+                {t.venueTitle}
               </div>
+              <h2 className="font-display text-3xl sm:text-4xl font-bold mb-4">{venueLabel}</h2>
+              {venueLines.street && (
+                <p className="text-white/70 text-lg leading-relaxed mb-2">{venueLines.street}</p>
+              )}
+              {venueLines.locality && <p className="text-white/60">{venueLines.locality}</p>}
+
+              <SmartMapButton
+                label={t.venueMap}
+                googleMapsUrl={event.mapUrl}
+                latitude={event.latitude}
+                longitude={event.longitude}
+                addressQuery={venueAddressQuery}
+                className="mt-6 inline-flex items-center gap-2 rounded-xl bg-pmo-gold-gradient text-white px-6 py-3 font-semibold shadow-premium hover:scale-[1.02] transition-transform"
+              />
+            </div>
+
+            {/* Photo (native 498px max) + map, same height on desktop, stacked on mobile */}
+            <div
+              className={`mt-10 grid gap-6 lg:gap-8 ${
+                event.venueImage ? "lg:grid-cols-[498px_minmax(0,1fr)]" : ""
+              }`}
+            >
+              {event.venueImage && (
+                <div className="w-full max-w-[498px] aspect-square lg:aspect-auto lg:h-[498px] rounded-3xl overflow-hidden shadow-premium-lg border-4 border-white/10 bg-white/5">
+                  <img
+                    src={event.venueImage}
+                    alt={venueLabel}
+                    width={498}
+                    height={498}
+                    loading="lazy"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              )}
 
               <div className="relative">
                 <div className="absolute -inset-3 bg-gradient-to-br from-pmo-gold/20 to-pmo-violet/10 rounded-[2rem] blur-2xl" />
-                <div className="relative rounded-3xl overflow-hidden shadow-premium-lg border-4 border-white/10">
+                <div className="relative h-[340px] sm:h-[420px] lg:h-[498px] rounded-3xl overflow-hidden shadow-premium-lg border-4 border-white/10">
                   <iframe
                     src={`https://www.google.com/maps?q=${encodeURIComponent(venueMapQuery)}${venueMapZoom}&output=embed`}
                     width="100%"
-                    height="380"
+                    height="100%"
                     style={{ border: 0 }}
                     allowFullScreen
                     loading="lazy"
