@@ -741,7 +741,7 @@ export default function ContentPage() {
         <TabsContent value="GALLERY_HERO">
           <FormCard
             title="Hero de la page Galerie"
-            description="Une seule vidéo en fond, en lecture automatique, derrière le titre « Moments / Highlights »."
+            description="Une seule vidéo en fond, en lecture automatique, derrière le titre « Galerie / Gallery »."
           >
             <div className="space-y-5">
               <VideoUploader

@@ -3184,6 +3184,14 @@ const SEO_META: { page: string; titleFr?: string | null; titleEn?: string | null
     ogImage: null,
   },
   {
+    page: "galerie",
+    titleFr: "Galerie",
+    titleEn: "Gallery",
+    descriptionFr: "Photos et vidéos des éditions de PMO Mastery.",
+    descriptionEn: "Photos and videos from PMO Mastery editions.",
+    ogImage: null,
+  },
+  {
     page: "passes",
     titleFr: "Passes & tarifs",
     titleEn: "Passes & pricing",
