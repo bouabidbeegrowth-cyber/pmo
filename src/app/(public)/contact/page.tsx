@@ -24,7 +24,13 @@ export async function generateMetadata(): Promise<Metadata> {
   })
 }
 
-export default async function ContactPage() {
+export default async function ContactPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ subject?: string | string[] }>
+}) {
+  const { subject } = await searchParams
+  const initialSubject = (Array.isArray(subject) ? subject[0] : subject)?.slice(0, 150) ?? ""
   const locale = await getLocale()
   const event = await getActiveEvent()
   const ui = await getUiText(locale)
@@ -81,7 +87,7 @@ export default async function ContactPage() {
             <div>
               <h2 className="font-display text-2xl font-bold mb-6">{t.formTitle}</h2>
               <div className="rounded-3xl border border-border bg-card p-6 sm:p-8 shadow-premium">
-                <ContactForm labels={formLabels} />
+                <ContactForm labels={formLabels} initialSubject={initialSubject} />
               </div>
             </div>
 

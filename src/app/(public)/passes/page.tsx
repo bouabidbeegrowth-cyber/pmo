@@ -1,4 +1,6 @@
 import type { Metadata } from "next"
+import Link from "next/link"
+import { ArrowRight } from "lucide-react"
 import { getLocale, getActiveEvent, getUiText, getPassesHeroImage } from "@/lib/site-data"
 import { buildPageMetadata } from "@/lib/seo"
 import { PageHero } from "@/components/public/page-hero"
@@ -34,6 +36,12 @@ export default async function PassesPage() {
     title: ui("passes.hero.title", "Passes & tarifs"),
     subtitle: ui("passes.hero.subtitle", "Comparez toutes les formules et choisissez celle qui vous correspond."),
     emptyState: ui("passes.emptyState", "Les pass seront bientôt disponibles."),
+    corporateTitle: ui("passes.corporate.title", "Offre corporate sur demande"),
+    corporateText: ui(
+      "passes.corporate.text",
+      "Vous souhaitez inscrire plusieurs collaborateurs ? Nous construisons une offre adaptée à votre organisation.",
+    ),
+    corporateCta: ui("passes.corporate.cta", "Nous contacter"),
   }
 
   const labels = {
@@ -71,6 +79,22 @@ export default async function PassesPage() {
                   <PassCard pass={pass} locale={locale} labels={labels} />
                 </div>
               ))}
+            </div>
+          )}
+
+          {passes.length > 0 && (
+            <div className="mt-12 lg:mt-16 rounded-3xl border border-pmo-violet/15 bg-pmo-violet/5 px-6 py-7 sm:px-10 flex flex-col md:flex-row md:items-center md:justify-between gap-5 md:gap-10">
+              <div className="max-w-2xl">
+                <h2 className="font-display text-xl sm:text-2xl font-bold text-foreground">{t.corporateTitle}</h2>
+                <p className="mt-1.5 text-muted-foreground">{t.corporateText}</p>
+              </div>
+              <Link
+                href="/contact?subject=Offre%20corporate"
+                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border-2 border-pmo-navy-deep text-pmo-navy-deep hover:bg-pmo-navy-deep hover:text-white px-6 py-3 font-semibold transition-colors"
+              >
+                {t.corporateCta}
+                <ArrowRight className="w-4 h-4" />
+              </Link>
             </div>
           )}
         </div>

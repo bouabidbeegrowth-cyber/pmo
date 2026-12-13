@@ -26,16 +26,18 @@ interface ContactFormProps {
     send: string
     errorFallback: string
   }
+  /** Pre-fills the subject field (from /contact?subject=…). */
+  initialSubject?: string
 }
 
-export function ContactForm({ labels: t }: ContactFormProps) {
+export function ContactForm({ labels: t, initialSubject = "" }: ContactFormProps) {
   const [loading, setLoading] = useState(false)
   const [success, setSuccess] = useState(false)
   const [form, setForm] = useState({
     name: "",
     email: "",
     phone: "",
-    subject: "",
+    subject: initialSubject,
     message: "",
   })
 
@@ -52,7 +54,7 @@ export function ContactForm({ labels: t }: ContactFormProps) {
       const json = await res.json()
       if (!res.ok) throw new Error(json.error || "Failed")
       setSuccess(true)
-      setForm({ name: "", email: "", phone: "", subject: "", message: "" })
+      setForm({ name: "", email: "", phone: "", subject: initialSubject, message: "" })
       toast.success(t.successToast)
     } catch (e) {
       toast.error(e instanceof Error ? e.message : t.errorFallback)
