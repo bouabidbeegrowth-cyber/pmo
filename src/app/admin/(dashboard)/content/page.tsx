@@ -348,21 +348,40 @@ export default function ContentPage() {
           <FormCard title="Pourquoi y participer ?" description="Section benefits + texte d'intro.">
             <div className="space-y-5">
               <div className="grid sm:grid-cols-2 gap-4">
-                <Field label="Titre (FR)">
+                <Field label="Étiquette rose (FR)">
                   <Input
                     value={sections.WHY_PARTICIPATE?.titleFr ?? ""}
                     onChange={(e) => updateSection("WHY_PARTICIPATE", { titleFr: e.target.value })}
-                    placeholder="Pourquoi y participer ?"
+                    placeholder="Pourquoi PMO MASTERY 2027 ?"
                   />
                 </Field>
-                <Field label="Title (EN)">
+                <Field label="Pink label (EN)">
                   <Input
                     value={sections.WHY_PARTICIPATE?.titleEn ?? ""}
                     onChange={(e) => updateSection("WHY_PARTICIPATE", { titleEn: e.target.value })}
-                    placeholder="Why participate?"
+                    placeholder="Why PMO MASTERY 2027?"
                   />
                 </Field>
               </div>
+              <div className="grid sm:grid-cols-2 gap-4">
+                <Field label="Titre principal (FR)">
+                  <Input
+                    value={sections.WHY_PARTICIPATE?.subtitleFr ?? ""}
+                    onChange={(e) => updateSection("WHY_PARTICIPATE", { subtitleFr: e.target.value })}
+                    placeholder="Une nouvelle génération de PMO **se construit maintenant.**"
+                  />
+                </Field>
+                <Field label="Main heading (EN)">
+                  <Input
+                    value={sections.WHY_PARTICIPATE?.subtitleEn ?? ""}
+                    onChange={(e) => updateSection("WHY_PARTICIPATE", { subtitleEn: e.target.value })}
+                    placeholder="A new generation of PMOs is **being built right now.**"
+                  />
+                </Field>
+              </div>
+              <p className="text-xs text-muted-foreground -mt-2">
+                Astuce : entourez de **doubles astérisques** les mots à mettre en dégradé de couleur dans le titre principal.
+              </p>
               <Field label="Description (FR)">
                 <Textarea
                   value={sections.WHY_PARTICIPATE?.descriptionFr ?? ""}

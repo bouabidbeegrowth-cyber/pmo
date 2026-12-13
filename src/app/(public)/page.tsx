@@ -14,7 +14,7 @@ import {
 import type { Metadata } from "next"
 import { getLocale, getActiveEvent, getHomepageGallery, getUiText, pick } from "@/lib/site-data"
 import { buildPageMetadata } from "@/lib/seo"
-import { renderBoldText, renderTriColorTagline } from "@/lib/text-format"
+import { renderBoldText, renderAccentText, renderTriColorTagline } from "@/lib/text-format"
 import { HeroSection } from "@/components/public/hero-section"
 import { SpeakersHomePreview } from "@/components/public/speakers-home-preview"
 import { PassesHomePreview } from "@/components/public/passes-home-preview"
@@ -263,7 +263,7 @@ export default async function HomePage() {
                 <p className="text-[#e5005a] font-semibold text-xs sm:text-sm uppercase tracking-[0.15em] mb-5">
                   {whyTitle}
                 </p>
-                <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-[1.15] mb-6 text-balance">{whySubtitle}</h2>
+                <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-[1.15] mb-6 text-balance">{renderAccentText(whySubtitle)}</h2>
                 {whyDesc && (
                   <div className="text-muted-foreground text-[15px] sm:text-base leading-[1.7] mb-8 text-pretty">
                     {whyDesc.split("\n").filter((p) => p.trim().length > 0).map((paragraph, i) => (
