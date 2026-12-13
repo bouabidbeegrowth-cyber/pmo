@@ -146,9 +146,7 @@ export default async function HomePage() {
 
   const passLabels = {
     priceHt: ui("passes.detail.priceHt", "HT"),
-    viewDetails: ui("common.cta.viewDetails", "Voir les détails"),
     register: ui("common.cta.register", "S'inscrire"),
-    registrationSoon: ui("passes.detail.registrationSoon", "Inscriptions bientôt ouvertes"),
     minQty: ui("passes.detail.minQty", "Quantité minimum"),
     perPerson: ui("passes.detail.perPerson", "/ personne"),
   }

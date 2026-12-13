@@ -59,6 +59,7 @@ interface EventData {
   longitude?: number | null
   mapUrl?: string | null
   venueImage?: string | null
+  registrationUrl?: string | null
   statDays?: number | null
   statSessions?: number | null
   statSpeakers?: number | null
@@ -117,6 +118,7 @@ function blankTemplate(): EventData {
     longitude: null,
     mapUrl: "",
     venueImage: "",
+    registrationUrl: "",
     statDays: null,
     statSessions: null,
     statSpeakers: null,
@@ -403,6 +405,17 @@ export default function EventAdminPage() {
                 />
               </Field>
             </div>
+          </FormCard>
+
+          <FormCard title="Inscription" description="Lien d'inscription utilisé quand un pass n'a pas de lien de paiement.">
+            <Field label="Lien d'inscription" hint="Lien d'inscription utilisé quand un pass n'a pas de lien de paiement">
+              <Input
+                type="url"
+                value={data?.registrationUrl ?? ""}
+                onChange={(e) => update("registrationUrl", e.target.value)}
+                placeholder="https://…"
+              />
+            </Field>
           </FormCard>
 
           <FormCard

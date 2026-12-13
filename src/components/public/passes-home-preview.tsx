@@ -9,9 +9,7 @@ interface Props {
   locale: Locale
   labels: {
     priceHt: string
-    viewDetails: string
     register: string
-    registrationSoon: string
     minQty: string
     perPerson: string
   }

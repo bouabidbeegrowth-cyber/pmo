@@ -84,6 +84,7 @@ export async function POST(req: NextRequest) {
       longitude: typeof body.longitude === "number" ? body.longitude : null,
       mapUrl: safeUrl(body.mapUrl),
       venueImage: safeUrl(body.venueImage),
+      registrationUrl: safeUrl(body.registrationUrl),
       statDays: toStat(body.statDays),
       statSessions: toStat(body.statSessions),
       statSpeakers: toStat(body.statSpeakers),

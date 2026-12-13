@@ -65,6 +65,7 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
       longitude,
       mapUrl: newMapUrl,
       venueImage: safeUrl(body.venueImage),
+      registrationUrl: safeUrl(body.registrationUrl),
       statDays: toStat(body.statDays),
       statSessions: toStat(body.statSessions),
       statSpeakers: toStat(body.statSpeakers),

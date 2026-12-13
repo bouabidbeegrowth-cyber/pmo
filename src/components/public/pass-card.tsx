@@ -38,12 +38,9 @@ export interface PassCardData {
 export interface PassCardLabels {
   priceHt: string
   register: string
-  registrationSoon: string
   minQty: string
   perPerson: string
   guarantee?: string
-  /** Home preview: the button links to /passes instead of the payment URL. */
-  viewDetails?: string
 }
 
 const loc = (fr: string | null | undefined, en: string | null | undefined, locale: string) =>
@@ -51,8 +48,15 @@ const loc = (fr: string | null | undefined, en: string | null | undefined, local
 
 /** One pass, styled after the client's flyer. The featured pass is the navy, slightly larger card. */
 export function PassCard({
-  pass, locale, labels, variant = "page",
-}: { pass: PassCardData; locale: string; labels: PassCardLabels; variant?: "page" | "home" }) {
+  pass, locale, labels, variant = "page", registrationUrl,
+}: {
+  pass: PassCardData
+  locale: string
+  labels: PassCardLabels
+  variant?: "page" | "home"
+  /** Event-level fallback link, used when the pass has no payment URL. */
+  registrationUrl?: string | null
+}) {
   const dark = pass.isFeatured
   const name = loc(pass.nameFr, pass.nameEn, locale) ?? pass.nameFr
   const description = loc(pass.descriptionFr, pass.descriptionEn, locale)
@@ -70,40 +74,30 @@ export function PassCard({
 
   const muted = dark ? "text-white/60" : "text-muted-foreground"
 
-  const cta = variant === "home" ? (
-    <Link
-      href="/passes"
-      className={cn(
-        "inline-flex items-center justify-center gap-2 w-full rounded-xl px-6 py-3 font-semibold transition-all hover:scale-[1.02]",
-        dark ? "bg-pmo-gold-gradient text-white shadow-premium" : "bg-pmo-navy-deep text-white",
-      )}
-    >
-      {labels.viewDetails}
-      <ArrowRight className="w-4 h-4" />
-    </Link>
-  ) : pass.paymentUrl ? (
-    <a
-      href={pass.paymentUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={cn(
-        "inline-flex items-center justify-center gap-2 w-full rounded-xl px-6 py-3.5 font-semibold transition-all hover:scale-[1.02] shadow-premium",
-        dark ? "bg-pmo-gold-gradient text-white" : "bg-pmo-violet-gradient text-white",
-      )}
-    >
-      {labels.register}
-      <ArrowRight className="w-4 h-4" />
-    </a>
-  ) : (
-    <div
-      className={cn(
-        "rounded-xl border border-dashed px-6 py-3.5 text-center text-sm",
-        dark ? "border-white/25 text-white/70" : "border-border text-muted-foreground",
-      )}
-    >
-      {labels.registrationSoon}
-    </div>
+  // Button target: pass payment link → event registration link → contact form (subject prefilled).
+  const externalUrl = pass.paymentUrl || registrationUrl || null
+  const contactHref = `/contact?subject=${encodeURIComponent(`Inscription - ${name}`)}`
+  const ctaClass = cn(
+    "inline-flex items-center justify-center gap-2 w-full rounded-xl px-6 py-3.5 font-semibold transition-all hover:scale-[1.02] shadow-premium",
+    dark ? "hero-btn-gradient text-white" : "bg-pmo-navy-deep text-white",
   )
+  const cta =
+    variant === "home" ? (
+      <Link href="/passes" className={ctaClass}>
+        {labels.register}
+        <ArrowRight className="w-4 h-4" />
+      </Link>
+    ) : externalUrl ? (
+      <a href={externalUrl} target="_blank" rel="noopener noreferrer" className={ctaClass}>
+        {labels.register}
+        <ArrowRight className="w-4 h-4" />
+      </a>
+    ) : (
+      <Link href={contactHref} className={ctaClass}>
+        {labels.register}
+        <ArrowRight className="w-4 h-4" />
+      </Link>
+    )
 
   return (
     <div
@@ -116,7 +110,6 @@ export function PassCard({
     >
       {pass.image && (
         <div className="relative aspect-video w-full overflow-hidden rounded-t-[1.4rem] bg-muted">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={pass.image} alt={name} className="w-full h-full object-cover" />
         </div>
       )}
@@ -190,7 +183,7 @@ export function PassCard({
 
         <div className="mt-auto">
           {cta}
-          {variant === "page" && labels.guarantee && (
+          {variant === "page" && pass.paymentUrl && labels.guarantee && (
             <p className={cn("text-xs text-center mt-3 flex items-center justify-center gap-1.5", muted)}>
               <Shield className="w-3 h-3" />
               {labels.guarantee}

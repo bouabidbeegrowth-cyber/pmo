@@ -47,7 +47,6 @@ export default async function PassesPage() {
   const labels = {
     priceHt: ui("passes.detail.priceHt", "HT"),
     register: ui("common.cta.register", "S'inscrire"),
-    registrationSoon: ui("passes.detail.registrationSoon", "Inscriptions bientôt ouvertes"),
     minQty: ui("passes.detail.minQty", "Quantité minimum"),
     guarantee: ui("passes.detail.guarantee", "Paiement sécurisé"),
     perPerson: ui("passes.detail.perPerson", "/ personne"),
@@ -76,7 +75,7 @@ export default async function PassesPage() {
                   id={`pass-${pass.slug}`}
                   className={cn("scroll-mt-32 flex flex-col [&>*]:flex-1", pass.isFeatured && "order-first lg:order-none")}
                 >
-                  <PassCard pass={pass} locale={locale} labels={labels} />
+                  <PassCard pass={pass} locale={locale} labels={labels} registrationUrl={event?.registrationUrl} />
                 </div>
               ))}
             </div>

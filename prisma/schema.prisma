@@ -58,6 +58,8 @@ model Event {
   mapUrl              String?
   venueImage          String? // photo of the venue, shown in the "Le lieu" section
 
+  registrationUrl     String? // fallback registration link for passes without their own payment URL
+
   // Displayed figures — when set they replace the automatic counts (null = automatic)
   statDays            Int?
   statSessions        Int?

@@ -3037,7 +3037,6 @@ const UI_TEXT: { key: string; category: string; valueFr: string; valueEn?: strin
   { key: "passes.detail.priceHt", category: "passes", valueFr: "HT", valueEn: "ex. VAT" },
   { key: "passes.detail.priceLabel", category: "passes", valueFr: "Tarif", valueEn: "Price" },
   { key: "passes.detail.recommendedBadge", category: "passes", valueFr: "Formule recommandée", valueEn: "Recommended package" },
-  { key: "passes.detail.registrationSoon", category: "passes", valueFr: "Inscriptions bientôt ouvertes", valueEn: "Registration opening soon" },
   { key: "passes.duo.eyebrow", category: "passes", valueFr: "Billet", valueEn: "Ticket" },
   { key: "passes.duo.subtitle", category: "passes", valueFr: "La formule complète : Événement + 1 jour de Formation. Le meilleur rapport qualité-prix.", valueEn: "The complete package: Event + 1 Training day. Best value for money." },
   { key: "passes.duo.title", category: "passes", valueFr: "Pass Duo", valueEn: "Duo Pass" },
