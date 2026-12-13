@@ -3331,7 +3331,6 @@ const UI_TEXT: { key: string; category: string; valueFr: string; valueEn?: strin
   { key: "passes.recommended", category: "passes", valueFr: "Recommandé", valueEn: "Recommended" },
   { key: "programme.dayLabel", category: "programme", valueFr: "Jour", valueEn: "Day" },
   { key: "programme.emptyState.subtitle", category: "programme", valueFr: "Le programme sera bientôt publié.", valueEn: "The programme will be published soon." },
-  { key: "programme.hero.eyebrow", category: "programme", valueFr: "Agenda", valueEn: "Schedule" },
   { key: "programme.hero.subtitle", category: "programme", valueFr: "2 jours intensifs d'échanges, d'apprentissage et de networking au cœur des meilleures pratiques PMO.", valueEn: "2 intensive days of exchange, learning and networking at the heart of best PMO practices." },
   { key: "programme.hero.title", category: "programme", valueFr: "Programme", valueEn: "Programme" },
   { key: "programme.sessionType.BREAK", category: "programme", valueFr: "Pause", valueEn: "Break" },

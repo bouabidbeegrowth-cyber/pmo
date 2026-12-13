@@ -82,10 +82,6 @@ export function ProgrammeSection({ days, locale, title, subtitle, dayLabel, sess
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 rounded-full bg-pmo-pink/10 border border-pmo-pink/20 px-4 py-1.5 text-xs uppercase tracking-widest text-pmo-pink mb-4">
-            <Clock3 className="w-3.5 h-3.5" />
-            {title}
-          </div>
           <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold mb-3">{title}</h2>
           <p className="text-muted-foreground text-lg">{subtitle}</p>
         </div>
