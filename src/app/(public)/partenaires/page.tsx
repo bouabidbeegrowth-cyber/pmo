@@ -41,7 +41,6 @@ export default async function PartenairesPage() {
   const ui = await getUiText(locale)
 
   const t = {
-    eyebrow: ui("partners.hero.eyebrow", "Sponsors"),
     title: ui("partners.hero.title", "Partenaires"),
     subtitle: ui("partners.hero.subtitle", "Ils soutiennent PMO Mastery et accompagnent le développement de l'excellence PMO en Tunisie et dans la région."),
     visitSite: ui("partners.visitSite", "Visiter le site"),
@@ -64,7 +63,6 @@ export default async function PartenairesPage() {
     <>
       <BreadcrumbStructuredData items={breadcrumbs} />
       <PageHero
-        eyebrow={t.eyebrow}
         title={t.title}
         subtitle={t.subtitle}
         breadcrumbs={breadcrumbs}

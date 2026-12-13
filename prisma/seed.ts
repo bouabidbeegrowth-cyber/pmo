@@ -3011,7 +3011,6 @@ const UI_TEXT: { key: string; category: string; valueFr: string; valueEn?: strin
   { key: "partners.contactUs", category: "partners", valueFr: "Nous contacter", valueEn: "Contact us" },
   { key: "partners.countSuffix", category: "partners", valueFr: "partenaire(s)", valueEn: "partner(s)" },
   { key: "partners.emptyState", category: "partners", valueFr: "Les partenaires seront bientôt annoncés.", valueEn: "Partners will be announced soon." },
-  { key: "partners.hero.eyebrow", category: "partners", valueFr: "Sponsors", valueEn: "Sponsors" },
   { key: "partners.hero.subtitle", category: "partners", valueFr: "Ils soutiennent PMO Mastery et accompagnent le développement de l'excellence PMO en Tunisie et dans la région.", valueEn: "They support PMO Mastery and foster the development of PMO excellence in Tunisia and the region." },
   { key: "partners.hero.title", category: "partners", valueFr: "Partenaires", valueEn: "Partners" },
   { key: "partners.tier.DIAMOND", category: "partners", valueFr: "Partenaires Diamond", valueEn: "Diamond partners" },
