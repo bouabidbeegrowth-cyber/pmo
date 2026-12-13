@@ -76,6 +76,7 @@ export async function POST(req: NextRequest) {
       linkedinUrl: safeUrl(body.linkedinUrl),
       websiteUrl: safeUrl(body.websiteUrl),
       twitterUrl: safeUrl(body.twitterUrl),
+      kind: body.kind === "TRAINER" ? "TRAINER" : "SPEAKER",
       isFeatured: body.isFeatured ?? false,
       isActive: body.isActive ?? true,
       displayOrder,

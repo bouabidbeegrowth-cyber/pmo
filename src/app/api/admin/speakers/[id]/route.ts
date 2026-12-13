@@ -48,6 +48,7 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
       linkedinUrl: body.linkedinUrl !== undefined ? safeUrl(body.linkedinUrl) : existing.linkedinUrl,
       websiteUrl: body.websiteUrl !== undefined ? safeUrl(body.websiteUrl) : existing.websiteUrl,
       twitterUrl: body.twitterUrl !== undefined ? safeUrl(body.twitterUrl) : existing.twitterUrl,
+      kind: body.kind === "TRAINER" ? "TRAINER" : body.kind === "SPEAKER" ? "SPEAKER" : existing.kind,
       isFeatured: body.isFeatured !== undefined ? body.isFeatured : existing.isFeatured,
       isActive: body.isActive !== undefined ? body.isActive : existing.isActive,
       displayOrder: typeof body.displayOrder === "number" ? body.displayOrder : undefined,

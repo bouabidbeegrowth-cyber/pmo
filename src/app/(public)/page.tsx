@@ -199,7 +199,12 @@ export default async function HomePage() {
     : venueAddressQuery
   const venueMapZoom = event.latitude != null && event.longitude != null ? "&z=16" : ""
 
-  const speakersPreview = event.speakers.slice(0, 4)
+  // Speakers first, then trainers (each keeps its admin display order).
+  const orderedSpeakers = [
+    ...event.speakers.filter((s) => s.kind !== "TRAINER"),
+    ...event.speakers.filter((s) => s.kind === "TRAINER"),
+  ]
+  const speakersPreview = orderedSpeakers.slice(0, 4)
   const featuredPasses = event.passes.slice(0, 3)
   const featuredPartners = event.partners.slice(0, 7)
   const galleryPreview = homepageGalleryItems.map((item) => ({
@@ -430,7 +435,7 @@ export default async function HomePage() {
               <p className="text-muted-foreground text-lg">{t.speakersSubtitle}</p>
             </div>
 
-            <SpeakersHomePreview speakers={event.speakers} locale={locale} labels={speakerLabels} />
+            <SpeakersHomePreview speakers={orderedSpeakers} locale={locale} labels={speakerLabels} />
 
             <div className="text-center mt-10">
               <Link

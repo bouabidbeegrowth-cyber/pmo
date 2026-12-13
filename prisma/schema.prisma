@@ -234,6 +234,7 @@ model Speaker {
   linkedinUrl   String?
   websiteUrl    String?
   twitterUrl    String?
+  kind          String   @default("SPEAKER") // SPEAKER | TRAINER
   isFeatured    Boolean  @default(false)
   isActive      Boolean  @default(true)
   displayOrder  Int      @default(0)

@@ -44,6 +44,9 @@ export default async function IntervenantsPage() {
     noResults: ui("speakers.noResults", "Aucun intervenant trouvé."),
     viewProfile: ui("common.speaker.viewProfile", "Voir le profil"),
     biography: ui("speakers.modal.biography", "Biographie"),
+    speakersHeading: ui("speakers.group.speakers", "Intervenants"),
+    trainersHeading: ui("speakers.group.trainers", "Formateurs"),
+    trainersNote: ui("speakers.group.trainersNote", "Ils animent les masterclasses du Jour 1."),
   }
 
   const speakers = event?.speakers ?? []

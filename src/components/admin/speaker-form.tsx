@@ -14,6 +14,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Loader2, Save } from "lucide-react"
 import { toast } from "sonner"
 import { slugify } from "@/lib/utils"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 
 interface SpeakerForm {
   id?: string
@@ -30,6 +31,7 @@ interface SpeakerForm {
   linkedinUrl?: string | null
   websiteUrl?: string | null
   twitterUrl?: string | null
+  kind: string
   isFeatured: boolean
   isActive: boolean
   displayOrder: number
@@ -53,6 +55,7 @@ export function SpeakerForm({ initial }: { initial?: SpeakerForm }) {
       linkedinUrl: "",
       websiteUrl: "",
       twitterUrl: "",
+      kind: "SPEAKER",
       isFeatured: false,
       isActive: true,
       displayOrder: 0,
@@ -144,6 +147,18 @@ export function SpeakerForm({ initial }: { initial?: SpeakerForm }) {
                   checked={data.isActive}
                   onCheckedChange={(v) => update("isActive", v)}
                 />
+              </div>
+              <div>
+                <Label className="text-sm">Type</Label>
+                <Select value={data.kind ?? "SPEAKER"} onValueChange={(v) => update("kind", v)}>
+                  <SelectTrigger className="mt-1">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="SPEAKER">Intervenant</SelectItem>
+                    <SelectItem value="TRAINER">Formateur</SelectItem>
+                  </SelectContent>
+                </Select>
               </div>
               <div>
                 <Label className="text-sm">Ordre d'affichage</Label>

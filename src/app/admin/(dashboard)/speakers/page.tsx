@@ -39,6 +39,7 @@ interface Speaker {
   positionEn?: string | null
   company?: string | null
   country?: string | null
+  kind?: string
   isFeatured: boolean
   isActive: boolean
   displayOrder: number
@@ -49,6 +50,7 @@ export default function SpeakersListPage() {
   const [speakers, setSpeakers] = useState<Speaker[]>([])
   const [search, setSearch] = useState("")
   const [filter, setFilter] = useState<"all" | "active" | "hidden">("all")
+  const [kindFilter, setKindFilter] = useState<"all" | "SPEAKER" | "TRAINER">("all")
   const [toDelete, setToDelete] = useState<Speaker | null>(null)
   const [deleting, setDeleting] = useState(false)
 
@@ -130,12 +132,13 @@ export default function SpeakersListPage() {
       .filter((s) => {
         if (filter === "active" && !s.isActive) return false
         if (filter === "hidden" && s.isActive) return false
+        if (kindFilter !== "all" && (s.kind ?? "SPEAKER") !== kindFilter) return false
         if (!q) return true
         const full = `${s.firstName} ${s.lastName} ${s.positionFr ?? ""} ${s.company ?? ""}`.toLowerCase()
         return full.includes(q)
       })
       .sort((a, b) => a.displayOrder - b.displayOrder)
-  }, [speakers, search, filter])
+  }, [speakers, search, filter, kindFilter])
 
   return (
     <div className="space-y-6 max-w-7xl mx-auto">
@@ -174,6 +177,23 @@ export default function SpeakersListPage() {
               onClick={() => setFilter(k)}
               className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${
                 filter === k ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        <div className="flex gap-1 bg-white rounded-lg p-1 shadow-premium">
+          {([
+            ["all", "Tous"],
+            ["SPEAKER", "Intervenants"],
+            ["TRAINER", "Formateurs"],
+          ] as const).map(([k, label]) => (
+            <button
+              key={k}
+              onClick={() => setKindFilter(k)}
+              className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${
+                kindFilter === k ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
               }`}
             >
               {label}
@@ -258,9 +278,15 @@ export default function SpeakersListPage() {
                           >
                             {sp.firstName} {sp.lastName}
                           </Link>
-                          {sp.country && (
-                            <div className="text-xs text-muted-foreground">{sp.country}</div>
-                          )}
+                          <div className="flex items-center gap-2 mt-0.5">
+                            <Badge
+                              variant="outline"
+                              className={`text-[10px] px-1.5 py-0 ${sp.kind === "TRAINER" ? "border-pmo-pink/40 text-pmo-pink" : "border-pmo-violet/40 text-pmo-violet"}`}
+                            >
+                              {sp.kind === "TRAINER" ? "Formateur" : "Intervenant"}
+                            </Badge>
+                            {sp.country && <span className="text-xs text-muted-foreground">{sp.country}</span>}
+                          </div>
                         </div>
                       </div>
                     </td>
