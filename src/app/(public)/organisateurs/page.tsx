@@ -12,6 +12,8 @@ import {
 import { getLocale, getActiveEvent, getUiText, pick } from "@/lib/site-data"
 import { buildPageMetadata } from "@/lib/seo"
 import { PageHero } from "@/components/public/page-hero"
+import { OrganizerDescription } from "@/components/public/sections/organizer-description"
+import { cn } from "@/lib/utils"
 import { BreadcrumbStructuredData } from "@/components/public/structured-data"
 
 export const dynamic = "force-dynamic"
@@ -73,67 +75,19 @@ export default async function OrganisateursPage() {
               {organizers.map((org) => {
                 const desc = pick(org.descriptionFr, org.descriptionEn, locale) ?? ""
                 return (
-                  <div
-                    key={org.id}
-                    className={org.founderName ? "grid lg:grid-cols-[320px_1fr] gap-8 lg:gap-12 items-start" : ""}
-                  >
-                    {/* Founder card */}
-                    {org.founderName && (
-                      <div className="lg:sticky lg:top-24">
-                        <div className="rounded-3xl bg-pmo-navy-gradient text-white p-6 shadow-premium-lg overflow-hidden relative">
-                          <div className="absolute inset-0 bg-grid opacity-20" />
-                          <div className="relative">
-                            <div className="flex items-center gap-2 mb-4">
-                              <Sparkles className="w-4 h-4 text-pmo-gold" />
-                              <span className="text-xs uppercase tracking-widest text-pmo-gold">{t.founderTitle}</span>
-                            </div>
-                            <div className="w-28 h-28 rounded-2xl overflow-hidden bg-white/10 shadow-premium-lg mx-auto mb-4">
-                              {org.founderPhoto ? (
-                                // eslint-disable-next-line @next/next/no-img-element
-                                <img src={org.founderPhoto} alt={org.founderName} className="w-full h-full object-cover" />
-                              ) : (
-                                <div className="w-full h-full flex items-center justify-center font-display text-3xl font-bold">
-                                  {org.founderName.charAt(0)}
-                                </div>
-                              )}
-                            </div>
-                            <h3 className="font-display text-xl font-bold text-center">{org.founderName}</h3>
-                            {org.founderTitle && (
-                              <p className="text-sm text-pmo-gold text-center mt-1">{org.founderTitle}</p>
-                            )}
-                            {org.founderCredentials && (
-                              <div className="mt-4 pt-4 border-t border-white/10">
-                                <p className="text-xs uppercase tracking-widest text-white/50 mb-2 flex items-center gap-1.5">
-                                  <Award className="w-3 h-3" />
-                                  {t.credentials}
-                                </p>
-                                <p className="text-sm text-white/80">{org.founderCredentials}</p>
-                              </div>
-                            )}
-                          </div>
-                        </div>
-                      </div>
-                    )}
-
-                    {/* Org details */}
-                    <div className="flex flex-col sm:flex-row gap-6 sm:gap-8">
+                  <div key={org.id} className="rounded-3xl border border-border bg-card p-6 sm:p-10 shadow-premium">
+                    {/* Organization: logo left, name + description right */}
+                    <div className="grid md:grid-cols-[230px_1fr] gap-8 md:gap-12 items-start">
                       {org.logo && (
-                        <div className="w-44 h-44 sm:w-56 sm:h-56 rounded-2xl bg-card border border-border p-4 shrink-0 flex items-center justify-center mx-auto sm:mx-0">
+                        <div className="w-44 h-44 md:w-full md:h-auto md:aspect-square rounded-2xl bg-background border border-border p-5 flex items-center justify-center mx-auto md:mx-0 max-w-[230px]">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img src={org.logo} alt={org.name} className="max-w-full max-h-full object-contain" />
                         </div>
                       )}
 
-                      <div className="min-w-0">
-                        <h2 className="font-display text-2xl sm:text-3xl font-bold mb-4">{org.name}</h2>
-
-                        {desc && (
-                          <div className="prose prose-lg max-w-none text-muted-foreground mb-6">
-                            {desc.split("\n").filter((p) => p.trim().length > 0).map((paragraph, i) => (
-                              <p key={i} className="leading-relaxed mb-3">{paragraph}</p>
-                            ))}
-                          </div>
-                        )}
+                      <div className={cn("min-w-0", !org.logo && "md:col-span-2")}>
+                        <h2 className="font-display text-2xl sm:text-3xl font-bold mb-5">{org.name}</h2>
+                        {desc && <OrganizerDescription text={desc} />}
 
                         {/* Social links */}
                         <div className="flex flex-wrap items-center gap-3 mt-6">
@@ -166,6 +120,48 @@ export default async function OrganisateursPage() {
                         </div>
                       </div>
                     </div>
+
+                    {/* Founder: photo left, name / title / credentials right */}
+                    {org.founderName && (
+                      <>
+                        <hr className="my-8 sm:my-10 border-border" />
+                        <div className="grid md:grid-cols-[230px_1fr] gap-8 md:gap-12 items-center">
+                          <div className="w-44 h-44 md:w-full md:h-auto md:aspect-square max-w-[230px] rounded-2xl overflow-hidden bg-muted shadow-premium mx-auto md:mx-0">
+                            {org.founderPhoto ? (
+                              // eslint-disable-next-line @next/next/no-img-element
+                              <img src={org.founderPhoto} alt={org.founderName} className="w-full h-full object-cover" />
+                            ) : (
+                              <div className="w-full h-full flex items-center justify-center bg-pmo-violet-gradient text-white font-display text-4xl font-bold">
+                                {org.founderName.charAt(0)}
+                              </div>
+                            )}
+                          </div>
+                          <div className="text-center md:text-left">
+                            <div className="inline-flex items-center gap-2 mb-3">
+                              <Sparkles className="w-4 h-4 text-pmo-pink" />
+                              <span className="text-xs uppercase tracking-widest text-pmo-pink font-semibold">{t.founderTitle}</span>
+                            </div>
+                            <h3 className="font-display text-2xl font-bold">{org.founderName}</h3>
+                            {org.founderTitle && <p className="text-muted-foreground mt-1">{org.founderTitle}</p>}
+                            {org.founderCredentials && (
+                              <div className="mt-4">
+                                <p className="text-xs uppercase tracking-widest text-muted-foreground mb-2 flex items-center gap-1.5 justify-center md:justify-start">
+                                  <Award className="w-3 h-3" />
+                                  {t.credentials}
+                                </p>
+                                <div className="flex flex-wrap gap-2 justify-center md:justify-start">
+                                  {org.founderCredentials.split(",").map((c) => c.trim()).filter(Boolean).map((c) => (
+                                    <span key={c} className="rounded-full bg-pmo-violet/10 text-pmo-violet px-3 py-1 text-sm font-semibold">
+                                      {c}
+                                    </span>
+                                  ))}
+                                </div>
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      </>
+                    )}
                   </div>
                 )
               })}
