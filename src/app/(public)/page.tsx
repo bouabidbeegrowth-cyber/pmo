@@ -91,6 +91,8 @@ export default async function HomePage() {
     galleryCta: ui("home.gallery.cta", "Voir toute la galerie"),
     countdownLabel: ui("home.countdownLabel", "Plus que"),
     chairmanCaption: ui("home.chairman.caption", "Yosra Torjmen, fondatrice de PMO MASTERY & Empowerment Paths"),
+    chairmanRole: ui("home.chairman.role", "PMOGA Judging Committee"),
+    chairmanCredentials: ui("home.chairman.credentials", "PMP | PMO-CP | PMO-IP | PROSCI"),
     editionLabel: ui("home.editionLabel", "Édition"),
     venueLink: ui("home.venueLink", "Voir le lieu"),
     venueTitle: ui("event.venueTitle", "Le lieu"),
@@ -253,6 +255,7 @@ export default async function HomePage() {
           photo={chairmanPhoto}
           signature={chairmanSignature}
           caption={t.chairmanCaption}
+          credentials={[t.chairmanRole, t.chairmanCredentials].filter(Boolean)}
         />
       )}
 
