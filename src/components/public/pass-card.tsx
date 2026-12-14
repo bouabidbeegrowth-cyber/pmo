@@ -127,7 +127,8 @@ export function PassCard({
           </div>
         )}
         <h3 className="font-display text-2xl font-bold leading-tight">{name}</h3>
-        {description && <p className={cn("text-sm mt-1.5", muted)}>{description}</p>}
+        {/* Featured pass (Pack Duo): its short line is a subtitle, kept under the title. */}
+        {dark && description && <p className={cn("text-sm mt-1.5", muted)}>{description}</p>}
 
         {/* Price */}
         <div className="mt-5 mb-5">
@@ -150,6 +151,9 @@ export function PassCard({
             <div className={cn("text-xs mt-1", muted)}>{labels.perPerson} · {labels.minQty}: {pass.minQuantity}</div>
           )}
         </div>
+
+        {/* Other passes: description sits under the price block, above the list. */}
+        {!dark && description && <p className={cn("text-sm leading-relaxed -mt-2 mb-5", muted)}>{description}</p>}
 
         {(tiers.length > 0 || pass.compareAtPrice != null) && (
           <div className={cn("mb-5 space-y-2 text-sm pb-5 border-b", dark ? "border-white/15" : "border-border")}>
