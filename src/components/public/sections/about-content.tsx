@@ -37,11 +37,19 @@ export function AboutContent({ title, subtitle, body, bullets, children }: About
 
       {rest.length > 0 && (
         <div className="text-muted-foreground text-[15px] sm:text-base">
-          {rest.map((paragraph, i) => (
-            <p key={i} className="leading-relaxed mb-4">
-              {renderBoldText(paragraph)}
-            </p>
-          ))}
+          {rest.map((paragraph, i) => {
+            // A paragraph made only of **bold** text is a small title: the next paragraph sits under it.
+            const heading = paragraph.trim().match(/^\*\*([^*]+)\*\*$/)
+            return heading ? (
+              <h4 key={i} className="font-display text-lg sm:text-xl font-bold text-pmo-text-navy leading-snug mt-6 mb-1.5 first:mt-0">
+                {heading[1]}
+              </h4>
+            ) : (
+              <p key={i} className="leading-relaxed mb-4">
+                {renderBoldText(paragraph)}
+              </p>
+            )
+          })}
         </div>
       )}
 

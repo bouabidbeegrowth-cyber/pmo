@@ -31,7 +31,7 @@ export function FormatSection({ eyebrow, heading, text, image, items }: FormatSe
               </p>
             )}
             {heading && (
-              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-[1.15] mb-5 text-white text-balance">
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.6rem] font-extrabold leading-[1.15] mb-5 text-white text-balance">
                 {heading}
               </h2>
             )}

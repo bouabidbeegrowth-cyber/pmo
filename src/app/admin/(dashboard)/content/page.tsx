@@ -596,7 +596,7 @@ export default function ContentPage() {
                   <Input
                     value={sections.FORMAT?.subtitleFr ?? ""}
                     onChange={(e) => updateSection("FORMAT", { subtitleFr: e.target.value })}
-                    placeholder="Un format pensé pour les décideurs"
+                    placeholder="Un format pensé pour réunir ceux qui décident et ceux qui réalisent"
                   />
                 </Field>
                 <Field label="Main heading (EN)">
