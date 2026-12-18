@@ -10,6 +10,8 @@ interface PageHeroProps {
   breadcrumbs?: { href?: string; label: string }[]
   backgroundVideo?: string | null
   backgroundImage?: string | null
+  /** Larger title (opt-in per page). */
+  large?: boolean
 }
 
 /**
@@ -18,7 +20,7 @@ interface PageHeroProps {
  * autoplaying background video (opt-in per page via `backgroundVideo`), or
  * a static banner image (opt-in via `backgroundImage`).
  */
-export function PageHero({ eyebrow, title, subtitle, breadcrumbs, backgroundVideo, backgroundImage }: PageHeroProps) {
+export function PageHero({ eyebrow, title, subtitle, breadcrumbs, backgroundVideo, backgroundImage, large }: PageHeroProps) {
   if (backgroundVideo) {
     return (
       <section className="relative bg-pmo-navy text-white overflow-hidden h-[440px] sm:h-[520px] lg:h-[600px] flex flex-col">
@@ -115,7 +117,13 @@ export function PageHero({ eyebrow, title, subtitle, breadcrumbs, backgroundVide
             {eyebrow}
           </div>
         )}
-        <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-balance max-w-3xl">
+        <h1
+          className={
+            large
+              ? "font-display text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-balance max-w-4xl"
+              : "font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-balance max-w-3xl"
+          }
+        >
           {title}
         </h1>
         {subtitle && (

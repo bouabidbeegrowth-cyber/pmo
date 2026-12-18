@@ -16,7 +16,7 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    const uploaded = await saveUpload(file)
+    const uploaded = await saveUpload(file, { trim: form?.get("trim") === "1" })
     return ok(uploaded, 201)
   } catch (e) {
     return fail(e instanceof Error ? e.message : "Upload failed", 400)

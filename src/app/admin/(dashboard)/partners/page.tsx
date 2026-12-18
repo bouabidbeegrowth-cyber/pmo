@@ -320,6 +320,7 @@ export default function PartnersPage() {
 
               <ImageUploader
                 label="Logo"
+                logo
                 value={editing.logo}
                 onChange={(url) => setEditing({ ...editing, logo: url })}
                 aspectRatio="video"

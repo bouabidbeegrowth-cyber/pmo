@@ -38,7 +38,7 @@ export interface UploadedFile {
  *
  * Throws on invalid input.
  */
-export async function saveUpload(file: File): Promise<UploadedFile> {
+export async function saveUpload(file: File, opts: { trim?: boolean } = {}): Promise<UploadedFile> {
   if (ALLOWED_VIDEO_MIME.has(file.type)) {
     return saveVideoUpload(file)
   }
@@ -56,7 +56,17 @@ export async function saveUpload(file: File): Promise<UploadedFile> {
   const basename = `${randomUUID()}.${ext}`
   const filepath = path.join(UPLOAD_DIR, basename)
 
-  const buffer = Buffer.from(await file.arrayBuffer())
+  let buffer = Buffer.from(await file.arrayBuffer())
+
+  // Logos: crop the empty margin (transparent or uniform background) so the
+  // logo fills its slot instead of floating small in the middle of it.
+  if (opts.trim && file.type !== "image/gif") {
+    try {
+      buffer = Buffer.from(await sharp(buffer, { failOn: "none" }).rotate().trim({ threshold: 12 }).png().toBuffer())
+    } catch {
+      // Nothing to trim (e.g. fully uniform image): keep the original.
+    }
+  }
 
   // Optimize raster images: convert to webp (keep gif as-is for animations).
   let finalBuffer = buffer

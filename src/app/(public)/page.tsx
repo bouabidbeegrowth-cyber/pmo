@@ -592,7 +592,7 @@ export default async function HomePage() {
                 >
                   {p.logo ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={p.logo} alt={p.name} className="h-12 sm:h-14 w-auto object-contain" />
+                    <img src={p.logo} alt={p.name} className="h-12 sm:h-14 w-auto max-w-[9rem] object-contain" />
                   ) : (
                     <span className="font-display font-semibold text-lg text-foreground/70">{p.name}</span>
                   )}

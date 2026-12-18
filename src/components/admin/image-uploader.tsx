@@ -11,6 +11,8 @@ interface ImageUploaderProps {
   label?: string
   className?: string
   aspectRatio?: "square" | "video" | "portrait" | "wide"
+  /** Logos: crop empty margins on upload and show the whole image (no cropping) in the preview. */
+  logo?: boolean
 }
 
 const ASPECT_CLASSES: Record<NonNullable<ImageUploaderProps["aspectRatio"]>, string> = {
@@ -26,6 +28,7 @@ export function ImageUploader({
   label,
   className,
   aspectRatio = "square",
+  logo = false,
 }: ImageUploaderProps) {
   const [uploading, setUploading] = useState(false)
   const [dragOver, setDragOver] = useState(false)
@@ -37,6 +40,7 @@ export function ImageUploader({
       try {
         const fd = new FormData()
         fd.append("file", file)
+        if (logo) fd.append("trim", "1")
         const res = await fetch("/api/upload", { method: "POST", body: fd })
         if (!res.ok) {
           const err = await res.json().catch(() => ({ error: "Upload failed" }))
@@ -51,7 +55,7 @@ export function ImageUploader({
         setUploading(false)
       }
     },
-    [onChange],
+    [onChange, logo],
   )
 
   const handleFile = (file: File | undefined) => {
@@ -92,7 +96,7 @@ export function ImageUploader({
         {value ? (
           <>
             { }
-            <img src={value} alt="" className="w-full h-full object-cover" />
+            <img src={value} alt="" className={cn("w-full h-full", logo ? "object-contain p-3" : "object-cover")} />
             <div className="absolute inset-0 bg-black/0 hover:bg-black/50 transition-colors flex items-center justify-center opacity-0 hover:opacity-100">
               <div className="flex gap-2">
                 <button

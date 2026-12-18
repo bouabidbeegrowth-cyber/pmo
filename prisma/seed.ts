@@ -2406,7 +2406,7 @@ async function main() {
       id: "cmu72q5nv00017vzohafzgjav",
       eventId: "cmtve4rp700047v8g9iv0snfz",
       name: "Excellia Leadership",
-      logo: null,
+      logo: "/uploads/4c7cf6b2-f2c4-47e6-b221-89ab11392b07.webp",
       category: "STRATEGIC",
       websiteUrl: "https://excellialeadership.com/",
       descriptionFr: null,
@@ -2421,7 +2421,7 @@ async function main() {
       id: "cmu72q5pw00037vzowoxfv8ii",
       eventId: "cmtve4rp700047v8g9iv0snfz",
       name: "Royal Tulip Taj Sultan",
-      logo: null,
+      logo: "/uploads/0404624d-a9f2-4d14-8ee2-d37e94b703e7.webp",
       category: "STRATEGIC",
       websiteUrl: "https://royal-tulip-taj-sultan.goldentulip.com/fr-fr/",
       descriptionFr: null,
@@ -2436,7 +2436,7 @@ async function main() {
       id: "cmu72q5rg00057vzoeokkxe9a",
       eventId: "cmtve4rp700047v8g9iv0snfz",
       name: "Tunisie Telecom",
-      logo: null,
+      logo: "/uploads/dbb17a5a-c08a-43af-ba49-381f105b47b1.webp",
       category: "DIAMOND",
       websiteUrl: "https://www.tunisietelecom.tn/particulier/",
       descriptionFr: null,
@@ -2451,7 +2451,7 @@ async function main() {
       id: "cmu72q5wl00077vzo8orprakg",
       eventId: "cmtve4rp700047v8g9iv0snfz",
       name: "Managers.tn",
-      logo: null,
+      logo: "/uploads/fad29b50-5f56-4fb2-b256-8d56949130e6.webp",
       category: "MEDIA",
       websiteUrl: "https://managers.tn/",
       descriptionFr: null,
@@ -2466,7 +2466,7 @@ async function main() {
       id: "cmu72q5y400097vzohxepn7bi",
       eventId: "cmtve4rp700047v8g9iv0snfz",
       name: "PMI — Project Management Institute",
-      logo: null,
+      logo: "/uploads/45f58278-5425-40ca-9175-32455ede8037.webp",
       category: "STRATEGIC",
       websiteUrl: "https://www.pmi.org/",
       descriptionFr: "Project Management Institute (PMI) est la principale association professionnelle mondiale dédiée au management de projet. PMI publie le PMBOK® Guide et administre les certifications PMP®, PgMP®, PMI-ACP® et autres.",
@@ -2481,7 +2481,7 @@ async function main() {
       id: "cmu72q5zo000b7vzon35rzwbx",
       eventId: "cmtve4rp700047v8g9iv0snfz",
       name: "FlowUp",
-      logo: null,
+      logo: "/uploads/cbcd9a21-c3b4-4791-8b90-4c48dbf4063d.webp",
       category: "PARTNER",
       websiteUrl: "http://flowup.tn/",
       descriptionFr: null,
@@ -2496,7 +2496,7 @@ async function main() {
       id: "cmu72q61h000d7vzoqhlva561",
       eventId: "cmtve4rp700047v8g9iv0snfz",
       name: "Talys Digital",
-      logo: null,
+      logo: "/uploads/74214124-0d6e-4147-aeb3-362a48172ef5.webp",
       category: "PARTNER",
       websiteUrl: "https://www.talys.digital/",
       descriptionFr: null,
@@ -2505,7 +2505,21 @@ async function main() {
       displayOrder: 6,
     },
   })
-  console.log("  ✓ 7 partners")
+  await db.partner.create({
+    data: {
+      id: "cmxt1yvkr00087v504lj8hkjk",
+      eventId: "cmtve4rp700047v8g9iv0snfz",
+      name: "AGPMO",
+      logo: "/uploads/a196855e-2400-4115-a5c7-54a88456c54c.webp",
+      category: "DIAMOND",
+      websiteUrl: "https://agpmo.org/",
+      descriptionFr: null,
+      descriptionEn: null,
+      isActive: true,
+      displayOrder: 7,
+    },
+  })
+  console.log("  ✓ 8 partners")
 
   // Media asset tracking records (files themselves live in public/uploads/, committed to git)
   await db.mediaAsset.create({ data: {

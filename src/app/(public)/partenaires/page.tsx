@@ -64,12 +64,13 @@ export default async function PartenairesPage() {
       <BreadcrumbStructuredData items={breadcrumbs} />
       <PageHero
         title={t.title}
-        subtitle={t.subtitle}
         breadcrumbs={breadcrumbs}
+        large
       />
 
       <section className="py-16 sm:py-20 bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <p className="text-base sm:text-lg lg:text-xl text-muted-foreground leading-relaxed text-center text-balance mx-auto mb-10 sm:mb-12">{t.subtitle}</p>
           {partners.length === 0 ? (
             <div className="text-center py-16">
               <Network className="w-12 h-12 text-muted-foreground mx-auto mb-3" />
@@ -101,12 +102,12 @@ export default async function PartenairesPage() {
                           >
                             <div className="flex items-center gap-4 mb-4">
                               {p.logo ? (
-                                <div className="h-14 w-14 shrink-0 rounded-xl bg-background border border-border p-2 flex items-center justify-center">
+                                <div className="h-16 shrink-0 rounded-xl bg-white border border-border overflow-hidden flex items-center justify-center">
                                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                                  <img src={p.logo} alt={p.name} className="max-w-full max-h-full object-contain" />
+                                  <img src={p.logo} alt={p.name} className="h-full w-auto max-w-[9rem] object-contain" />
                                 </div>
                               ) : (
-                                <div className="h-14 w-14 shrink-0 rounded-xl bg-pmo-violet-gradient flex items-center justify-center text-white font-display font-bold">
+                                <div className="h-16 w-16 shrink-0 rounded-xl bg-pmo-violet-gradient flex items-center justify-center text-white font-display font-bold">
                                   {p.name.charAt(0)}
                                 </div>
                               )}
